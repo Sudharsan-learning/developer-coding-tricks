@@ -1,0 +1,64 @@
+{
+  "slug": "agents-md-one-file-ai-rules",
+  "date": "2026-11-11",
+  "topic": "AI",
+  "series": "Did you know?",
+  "title": "One File That Makes AI Follow Your Code Rules",
+  "sub": "AGENTS.md: read by Cursor, Copilot and Codex.",
+  "intro": "Put an AGENTS.md in your repo root so AI coding agents stop guessing how your project works.",
+  "tricks": [
+    {
+      "eyebrow": "01 commands",
+      "title": "Exact build & test commands",
+      "note": "So the AI stops guessing how to run your project.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "## Commands",
+          "npm run build",
+          "npm test"
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "02 rules",
+      "title": "Code style + folder rules",
+      "note": "Only what the AI can't figure out from the code.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "## Style",
+          "TypeScript, no any",
+          "## Folders",
+          "UI code → src/components"
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "03 rules",
+      "title": "Keep it short, no secrets",
+      "note": "Every line loads on every request. Never put keys or tokens in it.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "# under ~150 lines",
+          "# no API keys · no passwords · no tokens"
+        ],
+        "lang": "text"
+      }
+    }
+  ],
+  "caption": "One file makes Cursor, Copilot & Codex follow your project rules 🤖\n\nIt's called AGENTS.md. Put it in your repo root:\n✅ Exact build & test commands\n✅ Code style + folder rules\n✅ Keep it short\n🚫 Never secrets or API keys\n\nSave this for your next project 🔖",
+  "hashtags": "#programming #ai #javascript #developer #coding",
+  "sources": [
+    "https://getunblocked.com/blog/claude-md-vs-agents-md-vs-cursor-rules/",
+    "https://codex.danielvaughan.com/2026/05/27/agent-instruction-files-agents-md-claude-md-cross-tool-portability-codex-cli/"
+  ],
+  "alt": "One File That Makes AI Follow Your Code Rules: short video by @developer_coding_tricks",
+  "slides": 7
+}

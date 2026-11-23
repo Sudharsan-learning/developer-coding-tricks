@@ -1,0 +1,58 @@
+{
+  "slug": "ai-interview-coach-prompts",
+  "date": "2026-11-24",
+  "topic": "AI",
+  "series": "AI Tutor",
+  "title": "Practice Coding Interviews with AI (3 Prompts)",
+  "sub": "AI Tutor · Part 3",
+  "intro": "Practice your next interview with AI. 20 minutes a day. Walk in confident.",
+  "tricks": [
+    {
+      "eyebrow": "Prompt 1",
+      "title": "Interview me",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Interview me for a backend developer role.",
+          "Ask one question at a time and wait for my answer."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 2",
+      "title": "Grade me",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Grade my answer out of 10.",
+          "Tell me what a strong candidate would add."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 3",
+      "title": "Find my gaps",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Based on this session, list my 3 weakest topics",
+          "and what to study for each."
+        ],
+        "lang": "text"
+      }
+    }
+  ],
+  "caption": "Practice your next interview with AI 🎤\n\nAI Tutor · Part 3. 3 prompts:\n\n1️⃣ \"Interview me for a backend developer role. Ask one question at a time and wait for my answer.\"\n\n2️⃣ \"Grade my answer out of 10. Tell me what a strong candidate would add.\"\n\n3️⃣ \"Based on this session, list my 3 weakest topics and what to study for each.\"\n\n20 minutes a day. Walk in confident 💪\n\nSave this 🔖 Which role are you preparing for? 👇",
+  "hashtags": "#programming #ai #interviewprep #developer #softwareengineer",
+  "sources": [],
+  "alt": "Practice Coding Interviews with AI (3 Prompts): short video by @developer_coding_tricks",
+  "slides": 6
+}

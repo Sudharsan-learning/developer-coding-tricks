@@ -1,0 +1,58 @@
+{
+  "slug": "skills-ai-cant-replace",
+  "date": "2026-11-13",
+  "topic": "AI",
+  "series": "AI Era",
+  "title": "3 Skills AI Can't Replace for Developers",
+  "sub": "66% of devs say AI answers are 'almost right, but not quite'.",
+  "intro": "AI writes the code now. Someone has to catch the 'almost'. Stack Overflow 2025 survey (49K+ devs): 84% use or plan to use AI; 66% say its answers are almost right, but not quite.",
+  "tricks": [
+    {
+      "eyebrow": "01 skill",
+      "title": "Debugging",
+      "note": "Know why it breaks, not just that it breaks.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "# reproduce → isolate → explain the root cause"
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "02 skill",
+      "title": "Reading code",
+      "note": "You'll review more code than you write.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "# read every AI diff before you commit"
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "03 skill",
+      "title": "System design",
+      "note": "AI writes functions. You decide how it all fits.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "# boundaries · data flow · failure modes"
+        ],
+        "lang": "text"
+      }
+    }
+  ],
+  "caption": "AI writes the code now. Here's what makes you valuable 👇\n\nStack Overflow 2025 survey (49K devs):\n📊 84% use or plan to use AI\n📊 66% say AI answers are \"almost right, but not quite\"\n\nSomeone has to catch the \"almost\":\n1️⃣ Debugging\n2️⃣ Reading code\n3️⃣ System design\n\nSend this to a dev friend who's worried about AI 🤝",
+  "hashtags": "#programming #ai #softwareengineer #developer #coding",
+  "sources": [
+    "https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+    "https://venturebeat.com/ai/stack-overflow-data-reveals-the-hidden-productivity-tax-of-almost-right-ai-code"
+  ],
+  "alt": "3 Skills AI Can't Replace for Developers: short video by @developer_coding_tricks",
+  "slides": 8
+}

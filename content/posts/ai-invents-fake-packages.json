@@ -1,0 +1,60 @@
+{
+  "slug": "ai-invents-fake-packages",
+  "date": "2026-11-04",
+  "topic": "AI",
+  "series": "Did you know?",
+  "title": "AI Invents Fake npm Packages (Slopsquatting)",
+  "sub": "Nearly 1 in 5 AI-suggested packages didn't exist.",
+  "intro": "AI coding tools suggest packages that don't exist, and attackers can register those names with malware.",
+  "tricks": [
+    {
+      "eyebrow": "01 check",
+      "title": "It exists on npm / PyPI",
+      "note": "Search the registry before installing anything an AI suggested.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "npm view <package-name>",
+          "pip index versions <package-name>"
+        ],
+        "lang": "bash"
+      }
+    },
+    {
+      "eyebrow": "02 check",
+      "title": "It has real downloads",
+      "note": "Brand-new, near-zero-download packages with a plausible name are a red flag.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "# npmjs.com → weekly downloads",
+          "# pypistats.org → recent downloads"
+        ],
+        "lang": "bash"
+      }
+    },
+    {
+      "eyebrow": "03 check",
+      "title": "It has a real GitHub repo",
+      "note": "Look for a real repo, maintainers and history that match the package.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "npm view <package-name> repository.url"
+        ],
+        "lang": "bash"
+      }
+    }
+  ],
+  "caption": "AI coding tools suggest npm packages that don't exist 👀\n\nA study of 576,000 AI-generated code samples found nearly 1 in 5 suggested packages were fake, and the AI kept repeating the same fake names.\n\nAttackers can register those names with malware. It's called slopsquatting.\n\nBefore you install what AI suggests:\n✅ Check it exists on npm / PyPI\n✅ Check weekly downloads\n✅ Check the GitHub repo\n\nSave this for your next npm install 🔖",
+  "hashtags": "#javascript #python #programming #ai #cybersecurity",
+  "sources": [
+    "https://csoonline.com/article/3961304/ai-hallucinations-lead-to-new-cyber-threat-slopsquatting.html",
+    "https://www.bankinfosecurity.com/ais-phantom-packages-invite-slopsquatting-supply-chain-risk-a-28059"
+  ],
+  "alt": "AI Invents Fake npm Packages (Slopsquatting): short video by @developer_coding_tricks",
+  "slides": 7
+}
