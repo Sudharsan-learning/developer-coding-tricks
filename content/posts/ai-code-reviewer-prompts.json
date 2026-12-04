@@ -1,0 +1,58 @@
+{
+  "slug": "ai-code-reviewer-prompts",
+  "date": "2026-12-04",
+  "topic": "AI",
+  "series": "AI Tutor",
+  "title": "Use AI as Your Code Reviewer (3 Prompts)",
+  "sub": "AI Tutor · Part 2",
+  "intro": "Stop asking AI to fix your code. Ask it to review it. You learn from your own code, not someone else's tutorial.",
+  "tricks": [
+    {
+      "eyebrow": "Prompt 1",
+      "title": "Senior review",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Review my code like a senior developer.",
+          "Explain WHY each issue matters. Don't rewrite it for me."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 2",
+      "title": "Break it",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "What would break if this code ran in production with real users?",
+          "List the top 3 risks."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 3",
+      "title": "Level up",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Show me one better pattern for this code,",
+          "and explain when I should and shouldn't use it."
+        ],
+        "lang": "text"
+      }
+    }
+  ],
+  "caption": "Stop asking AI to fix your code. Ask it to review it 🔍\n\nAI Tutor · Part 2. 3 prompts:\n\n1️⃣ \"Review my code like a senior developer. Explain WHY each issue matters. Don't rewrite it for me.\"\n\n2️⃣ \"What would break if this code ran in production with real users? List the top 3 risks.\"\n\n3️⃣ \"Show me one better pattern for this code, and explain when I should and shouldn't use it.\"\n\nSave this 🔖 Part 3 (AI interview coach) on Friday. Follow so you don't miss it.",
+  "hashtags": "#programming #ai #codereview #developer #coding",
+  "sources": [],
+  "alt": "Use AI as Your Code Reviewer (3 Prompts): short video by @developer_coding_tricks",
+  "slides": 6
+}

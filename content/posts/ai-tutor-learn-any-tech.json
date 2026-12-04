@@ -1,0 +1,58 @@
+{
+  "slug": "ai-tutor-learn-any-tech",
+  "date": "2026-11-15",
+  "topic": "AI",
+  "series": "AI Tutor",
+  "title": "3 AI Prompts to Learn Any Tech Faster",
+  "sub": "AI Tutor · Part 1",
+  "intro": "Stop asking AI for answers. Make it your tutor. Swap Docker for AWS, Kubernetes, system design… anything.",
+  "tricks": [
+    {
+      "eyebrow": "Prompt 1",
+      "title": "Explain + test me",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Explain Docker like I'm a junior dev, with one real example.",
+          "Then ask me 3 questions to check I understood."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 2",
+      "title": "Quiz me",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Quiz me on Docker, one question at a time.",
+          "Don't give the answer until I try."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 3",
+      "title": "7-day plan",
+      "note": "",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Give me a 7-day plan to learn Docker, 30 minutes a day,",
+          "ending with one small project."
+        ],
+        "lang": "text"
+      }
+    }
+  ],
+  "caption": "Stop asking AI for answers. Make it your tutor 🎓\n\n3 prompts to learn any tech faster:\n\n1️⃣ \"Explain Docker like I'm a junior dev, with one real example. Then ask me 3 questions to check I understood.\"\n\n2️⃣ \"Quiz me on Docker, one question at a time. Don't give the answer until I try.\"\n\n3️⃣ \"Give me a 7-day plan to learn Docker, 30 minutes a day, ending with one small project.\"\n\nSwap Docker for AWS, Kubernetes, system design… anything.\n\nSave this 🔖 What are you learning next? 👇",
+  "hashtags": "#programming #ai #developer #learntocode #coding",
+  "sources": [],
+  "alt": "3 AI Prompts to Learn Any Tech Faster: short video by @developer_coding_tricks",
+  "slides": 7
+}
