@@ -25,6 +25,10 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
+  experimental: {
+    // Same as the default; `next upgrade --agent=security` pins it so the upgrade-nudge policy stays explicit.
+    agentUpgrade: "security",
+  },
   async headers() {
     return [
       {
