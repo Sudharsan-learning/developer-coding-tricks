@@ -1,0 +1,55 @@
+{
+  "slug": "ai-tutor-docker-7-days",
+  "date": "2026-12-05",
+  "topic": "AI",
+  "series": "AI Tutor",
+  "title": "Learn Docker in 7 Days with AI (3 Prompts)",
+  "sub": "AI Tutor · Part 4",
+  "intro": "Three prompts that turn AI into a Docker tutor: a 7-day plan, a plain-English explanation, and hints instead of answers.",
+  "tricks": [
+    {
+      "eyebrow": "Prompt 1",
+      "title": "Make the plan",
+      "note": "Copy it into ChatGPT, Claude or Gemini.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Make me a 7-day Docker plan. 30 minutes a day. Each day: one concept, one hands-on task, one quiz question."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 2",
+      "title": "Explain it simply",
+      "note": "Copy it into ChatGPT, Claude or Gemini.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "Day 1: explain images vs containers with a restaurant analogy, then give me 3 commands to try."
+        ],
+        "lang": "text"
+      }
+    },
+    {
+      "eyebrow": "Prompt 3",
+      "title": "Hint first, fix later",
+      "note": "Copy it into ChatGPT, Claude or Gemini.",
+      "before": null,
+      "after": {
+        "label": "",
+        "code": [
+          "I got this error: [paste]. Don't fix it. Give me a hint first."
+        ],
+        "lang": "text"
+      }
+    }
+  ],
+  "caption": "Learn Docker in 7 days with AI 🐳\n\nAI Tutor · Part 4. 3 prompts:\n\n1️⃣ \"Make me a 7-day Docker plan. 30 minutes a day. Each day: one concept, one hands-on task, one quiz question.\"\n\n2️⃣ \"Day 1: explain images vs containers with a restaurant analogy, then give me 3 commands to try.\"\n\n3️⃣ \"I got this error: [paste]. Don't fix it. Give me a hint first.\"\n\nHint first, fix later. That's how it sticks 💡\n\nSave this 🔖 Which tech should Part 5 cover? 👇",
+  "hashtags": "#docker #devops #ai #programming #developer",
+  "sources": [],
+  "alt": "Learn Docker in 7 Days with AI (3 Prompts): short video by @developer_coding_tricks",
+  "slides": 0
+}

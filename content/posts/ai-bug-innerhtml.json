@@ -1,0 +1,61 @@
+{
+  "slug": "ai-bug-innerhtml",
+  "date": "2026-12-06",
+  "topic": "AI",
+  "series": "Spot the AI bug",
+  "title": "innerHTML vs textContent: The XSS Bug in AI Code",
+  "sub": "AI code failed XSS tests 86% of the time.",
+  "intro": "Ask AI for a comment box and you may get box.innerHTML = comment. One fake image tag in a comment then runs code for everyone who opens the page.",
+  "tricks": [
+    {
+      "eyebrow": "The fix",
+      "title": "Swap innerHTML for textContent",
+      "note": "innerHTML parses the comment as HTML. Post <code><img src=x onerror=steal()></code> and the image fails to load, so onerror runs for every visitor. <b>textContent</b> shows the same comment as plain text, so nothing runs.",
+      "before": {
+        "label": "AI wrote",
+        "code": [
+          "box.innerHTML = comment;"
+        ],
+        "lang": "js"
+      },
+      "after": {
+        "label": "Fixed",
+        "code": [
+          "box.textContent = comment;"
+        ],
+        "lang": "js"
+      }
+    },
+    {
+      "eyebrow": "On React",
+      "title": "Let JSX escape it for you",
+      "note": "React escapes values in JSX before rendering them. <code>dangerouslySetInnerHTML</code> skips that, so treat it like innerHTML.",
+      "before": {
+        "label": "",
+        "code": [
+          "<p dangerouslySetInnerHTML={{ __html: comment }} />"
+        ],
+        "lang": "jsx"
+      },
+      "after": {
+        "label": "",
+        "code": [
+          "<p>{comment}</p>"
+        ],
+        "lang": "jsx"
+      }
+    }
+  ],
+  "caption": "innerHTML vs textContent: AI code failed XSS tests 86% of the time 👀\n\nAsk AI for a comment box and you may get box.innerHTML = comment;\nThat's the bug. Someone posts <img src=x onerror=steal()> as a comment, the image fails to load, and their code runs for everyone who opens your page.\n\nVeracode tested 100+ AI models in 2025. When a task needed XSS protection, 86% of the code samples didn't have it.\n\nYour fix is one word:\nBefore: box.innerHTML = comment;\nAfter: box.textContent = comment;\n\nNow the comment shows as plain text, so nothing runs.\nUsing React? {comment} in JSX is escaped for you. dangerouslySetInnerHTML isn't, so treat it like innerHTML.\n\nGot innerHTML in your code? Comment YES or NO 👇",
+  "hashtags": "#javascript #webdevelopment #cybersecurity #programming #ai",
+  "sources": [
+    "https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/",
+    "https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "https://legacy.reactjs.org/docs/introducing-jsx.html#jsx-prevents-injection-attacks",
+    "https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html"
+  ],
+  "alt": "innerHTML vs textContent: The XSS Bug in AI Code: short video by @developer_coding_tricks",
+  "slides": 0
+}
