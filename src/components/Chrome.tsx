@@ -12,9 +12,10 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main">
           <Link href="/#about">About</Link>
+          <Link href="/#projects" className="nav-wide">Work</Link>
           <Link href="/#experience" className="nav-wide">Experience</Link>
-          <Link href="/tips">Tips</Link>
           <Link href="/#hire">Hire me</Link>
+          <Link href="/tips">Tips</Link>
           <CommandPalette
             tips={getPosts().map((p) => ({ slug: p.slug, title: p.title, sub: p.sub, topic: p.series ?? topicLabel(p.topic) }))}
             email={site.email}

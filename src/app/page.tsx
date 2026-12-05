@@ -98,16 +98,13 @@ export default function Home() {
           </dl>
         </section>
 
-        <section className="section" id="tips" aria-labelledby="latest">
-          <div className="section-head">
-            <h2 id="latest">Latest <em>tips</em></h2>
-            <Link href="/tips">See all {posts.length}</Link>
-          </div>
-          <p className="section-lede section-lede-tight">
-            One tested, copyable tip a day, also on <a href={site.instagram} rel="noopener noreferrer" target="_blank">{site.handle}</a>.
-          </p>
-          <TipRows rows={toRows(published.slice(0, 5))} />
-        </section>
+        {site.projects.length > 0 && (
+          <section className="section" id="projects" aria-labelledby="proj-h">
+            <h2 id="proj-h">Selected <em>work</em></h2>
+            <p className="section-lede">Projects I’ve shipped, with client names left out. Pick a skill to see where I used it.</p>
+            <WorkExplorer skills={site.skills} projects={site.projects} />
+          </section>
+        )}
 
         {site.experience.length > 0 && (
           <section className="section" id="experience" aria-labelledby="exp-h">
@@ -137,14 +134,6 @@ export default function Home() {
           </section>
         )}
 
-        {site.projects.length > 0 && (
-          <section className="section" id="projects" aria-labelledby="proj-h">
-            <h2 id="proj-h">Selected <em>work</em></h2>
-            <p className="section-lede">Projects I’ve shipped, with client names left out. Pick a skill to see where I used it.</p>
-            <WorkExplorer skills={site.skills} projects={site.projects} />
-          </section>
-        )}
-
         <AdSlot />
 
         <section className="section" id="hire" aria-labelledby="hire-h">
@@ -166,6 +155,17 @@ export default function Home() {
             <li><strong>Get a plan and quote</strong><span>Scope, timeline and price in writing before any work.</span></li>
             <li><strong>Review as it’s built</strong><span>Regular demos, then a clean handover with docs.</span></li>
           </ol>
+        </section>
+
+        <section className="section" id="tips" aria-labelledby="latest">
+          <div className="section-head">
+            <h2 id="latest">Latest <em>tips</em></h2>
+            <Link href="/tips">See all {posts.length}</Link>
+          </div>
+          <p className="section-lede section-lede-tight">
+            One tested, copyable tip a day, also on <a href={site.instagram} rel="noopener noreferrer" target="_blank">{site.handle}</a>.
+          </p>
+          <TipRows rows={toRows(published.slice(0, 5))} />
         </section>
 
         <section className="section" id="faq" aria-labelledby="faq-h">
