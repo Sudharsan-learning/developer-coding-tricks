@@ -46,7 +46,7 @@ export default async function TipPage({ params }: Props) {
         keywords: p.tricks.map((t) => t.title).join(", "),
         author: { "@type": "Person", name: site.name, url: site.url },
         publisher: { "@type": "Organization", name: site.brand, url: site.url, logo: `${site.url}/favicon.svg` },
-        image: `${site.url}/tips/${p.slug}/slide-1.jpg`, mainEntityOfPage: url,
+        image: `${site.url}/tips/${p.slug}/${p.slides > 0 ? "slide-1.jpg" : "opengraph-image"}`, mainEntityOfPage: url,
       },
       {
         "@type": "BreadcrumbList",

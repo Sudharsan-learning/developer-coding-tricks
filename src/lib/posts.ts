@@ -5,6 +5,15 @@ import siteJson from "@content/site.json";
 
 export const site = siteJson as Site;
 const DIR = path.join(process.cwd(), "content", "posts");
+const SLIDES = path.join(process.cwd(), "public", "tips");
+
+/** Counts only slides that exist in public/tips/<slug>/, so a wrong "slides" never renders a broken image. */
+function withRealSlides(p: Post): Post {
+  let n = 0;
+  while (n < p.slides && fs.existsSync(path.join(SLIDES, p.slug, `slide-${n + 1}.jpg`))) n++;
+  if (n < p.slides) console.warn(`[posts] ${p.slug}: "slides" is ${p.slides} but public/tips/${p.slug}/ has ${n}; using ${n}.`);
+  return n === p.slides ? p : { ...p, slides: n };
+}
 
 let cache: Post[] | null = null;
 
@@ -13,7 +22,7 @@ export function getPosts(): Post[] {
   cache = fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Post)
+    .map((f) => withRealSlides(JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Post))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
   return cache;
 }
