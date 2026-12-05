@@ -1,5 +1,6 @@
 // One-time: sign in with the YouTube channel's Google account and save YOUTUBE_REFRESH_TOKEN to .env.
 // Usage: npm run connector:youtube-auth   (needs YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET in .env)
+import "./load-env.mjs";
 import fs from "node:fs";
 import http from "node:http";
 import { randomBytes } from "node:crypto";
@@ -25,9 +26,17 @@ auth.search = new URLSearchParams({
 }).toString();
 
 const server = http.createServer(async (req, res) => {
-  const q = new URL(req.url ?? "/", redirect).searchParams;
-  if (q.get("state") !== state || !q.get("code")) {
-    res.end("Sign-in failed or was cancelled. Close this tab and run the command again.");
+  const url = new URL(req.url ?? "/", redirect);
+  if (url.pathname !== "/") return res.writeHead(404).end(); // e.g. the browser's favicon request
+  const q = url.searchParams;
+  if (q.get("state") !== state) {
+    res.end("This link is from an earlier run. Use the newest link in the terminal.");
+    return;
+  }
+  if (!q.get("code")) {
+    const why = q.get("error") ?? "cancelled";
+    console.error(`Sign-in didn't finish (${why}). Still waiting: open the link above again.`);
+    res.end(`Sign-in didn't finish (${why}). The terminal is still waiting: open the same link again.`);
     return;
   }
   const r = await fetch("https://oauth2.googleapis.com/token", {
@@ -36,8 +45,9 @@ const server = http.createServer(async (req, res) => {
   });
   const json = await r.json();
   if (!json.refresh_token) {
-    res.end("Google returned no refresh token. Check the terminal.");
-    console.error(json);
+    const why = [json.error ?? "no refresh token", json.error_description].filter(Boolean).join(": ");
+    res.end(`Google returned no refresh token (${why}). Check the terminal.`);
+    console.error(`Google returned no refresh token (${why}). Fix it and run the command again.`);
   } else {
     const env = fs.existsSync(".env") ? fs.readFileSync(".env", "utf8") : "";
     const line = `YOUTUBE_REFRESH_TOKEN=${json.refresh_token}`;
@@ -48,4 +58,8 @@ const server = http.createServer(async (req, res) => {
   server.close();
 });
 
+server.on("error", (e) => {
+  console.error(e.code === "EADDRINUSE" ? `Port ${PORT} is busy: another sign-in is already running. Use its link, or stop it (Ctrl+C in its terminal) and run this again.` : e.message);
+  process.exit(1);
+});
 server.listen(PORT, "127.0.0.1", () => console.log(`Open this link and sign in with the channel's Google account:\n\n${auth}\n`));

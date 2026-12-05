@@ -16,9 +16,9 @@ async function accessToken() {
 }
 
 /**
- * Uploads a Short with a resumable upload. videos.insert costs 1600 of the 10,000 daily quota units.
- * Until Google's API audit passes, uploads from an unverified project are forced to private;
- * the returned privacy tells you which one you got.
+ * Uploads a Short with a resumable upload. Uploads have their own quota: 100 a day by default.
+ * Google's upload guide (Dec 2026) says unverified projects can upload public videos;
+ * the returned privacy shows what YouTube actually applied.
  */
 export async function uploadShort(videoUrl: string, title: string, description: string) {
   const video = await fetch(videoUrl);
