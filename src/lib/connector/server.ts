@@ -18,7 +18,7 @@ export function createServer() {
     title: "Upload video",
     description:
       "Copy a video from a public https URL into Vercel Blob and return the Blob URL to schedule. " +
-      "For a file on this computer run `npm run connector:upload -- <file.mp4>` instead; it prints the same kind of URL.",
+      "For a file on this computer run `npm run connector:upload -- <post_dir>/video.mp4` instead; it also uploads the thumbnail.jpg next to it and prints both URLs.",
     inputSchema: {
       source_url: z.url().describe("Public https URL of the .mp4"),
       name: z.string().regex(/^[a-z0-9-]{1,80}$/).describe("Post slug, e.g. ai-interview-coach"),
@@ -39,6 +39,7 @@ export function createServer() {
       "YouTube titles should end with #shorts.",
     inputSchema: {
       video_url: z.url().describe("Public URL of the .mp4, e.g. from upload_video"),
+      cover_url: z.url().optional().describe("Public URL of the post's thumbnail.jpg: Instagram Reel cover and YouTube thumbnail. Always send it when the post has a thumbnail."),
       caption: z.string().min(1).max(2200).describe("Instagram caption; also the Threads text"),
       publish_at: z.iso.datetime({ offset: true }).describe("When to post, with offset, e.g. 2026-12-05T19:00:00+05:30"),
       platforms: z.array(z.enum(PLATFORMS)).min(1),

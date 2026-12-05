@@ -22,7 +22,7 @@ async function enqueue(id: string, when: { notBefore: number } | { delay: number
   return r.messageId;
 }
 
-export type NewPost = Pick<ScheduledPost, "video_url" | "caption" | "publish_at" | "youtube_title" | "youtube_description"> & {
+export type NewPost = Pick<ScheduledPost, "video_url" | "cover_url" | "caption" | "publish_at" | "youtube_title" | "youtube_description"> & {
   platforms: Platform[];
 };
 
@@ -57,11 +57,14 @@ async function step(p: Platform, s: PlatformState, post: ScheduledPost): Promise
   if (p === "youtube") {
     const title = post.youtube_title ?? post.caption.split("\n")[0].slice(0, 100);
     const r = await youtube.uploadShort(post.video_url, title, post.youtube_description ?? post.caption);
-    return { state: "published", media_id: r.media_id, url: r.url, note: r.privacy === "public" ? undefined : `uploaded as ${r.privacy}` };
+    const notes = r.privacy === "public" ? [] : [`uploaded as ${r.privacy}`];
+    // The video is already live, so a thumbnail failure is only a note.
+    if (post.cover_url) await youtube.setThumbnail(r.media_id, post.cover_url).catch((e: Error) => notes.push(e.message));
+    return { state: "published", media_id: r.media_id, url: r.url, note: notes.join("; ") || undefined };
   }
   const api = p === "instagram" ? instagram : threads;
   if (!s.container_id) {
-    const id = p === "instagram" ? await instagram.createReel(post.video_url, post.caption) : await threads.createVideo(post.video_url, post.caption);
+    const id = p === "instagram" ? await instagram.createReel(post.video_url, post.caption, post.cover_url) : await threads.createVideo(post.video_url, post.caption);
     return { state: "processing", container_id: id };
   }
   const { status, error } = await api.containerStatus(s.container_id);

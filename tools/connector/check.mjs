@@ -1,5 +1,5 @@
 // Checks every connector key in .env with read-only calls. Posts nothing and never prints a secret.
-// Usage: npm run connector:check
+// Usage: npm run connector:check   (add -- --live to also test the deployed site's env vars)
 import "./load-env.mjs";
 
 const env = process.env;
@@ -121,3 +121,51 @@ await check("YouTube", ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_R
   const ch = c.body.items?.[0];
   ch ? ok("YouTube", `channel "${ch.snippet.title}" (${ch.id}), scopes: ${t.body.scope ?? "?"}`) : bad("YouTube", `signed in, but no channel found: ${metaError(c.body)}`);
 });
+
+// --live: read-only calls to the deployed site, to confirm the Vercel env vars and the deployed code.
+if (process.argv.includes("--live")) {
+  const site = (env.CONNECTOR_BASE_URL || "").replace(/\/$/, "");
+  const PROTOCOL = "2025-06-18";
+  const redeploy = "set it in Vercel to the same value as .env, then redeploy";
+  const rpc = async (method, params = {}) => {
+    const res = await fetch(`${site}/api/mcp`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.MCP_TOKEN}`,
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+        "mcp-protocol-version": PROTOCOL,
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    return { status: res.status, body: await res.json().catch(() => ({})) };
+  };
+
+  await check("Live MCP", ["CONNECTOR_BASE_URL", "MCP_TOKEN"], async () => {
+    const init = await rpc("initialize", { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: "connector-check", version: "1.0.0" } });
+    if (init.status === 401) return bad("Live MCP", `401: MCP_TOKEN doesn't match; ${redeploy}`);
+    if (init.status !== 200) return bad("Live MCP", `HTTP ${init.status}`);
+    const names = (await rpc("tools/list")).body.result?.tools?.map((t) => t.name) ?? [];
+    const list = (await rpc("tools/call", { name: "list_posts", arguments: {} })).body;
+    const err = list.error?.message ?? (list.result?.isError ? list.result.content?.[0]?.text : undefined);
+    if (err) return bad("Live MCP", `MCP_TOKEN works, but list_posts failed (Redis env vars?): ${err}`);
+    ok("Live MCP", `MCP_TOKEN works; tools: ${names.join(", ")}; list_posts reads Redis`);
+  });
+
+  await check("Live cron", ["CONNECTOR_BASE_URL", "CRON_SECRET"], async () => {
+    const r = await getJson(`${site}/api/connector/refresh`, { headers: { Authorization: `Bearer ${env.CRON_SECRET}` } });
+    if (r.status === 401) return bad("Live cron", `401: CRON_SECRET doesn't match; ${redeploy}`);
+    if (!r.ok) return bad("Live cron", `HTTP ${r.status}`);
+    const ig = String(r.body.instagram);
+    ["no refresh needed", "refreshed"].includes(ig)
+      ? ok("Live cron", `CRON_SECRET works; Instagram token found: ${ig}`)
+      : bad("Live cron", `CRON_SECRET works, but Instagram: ${ig.slice(0, 160)}`);
+  });
+
+  await check("Live QStash callback", ["CONNECTOR_BASE_URL"], async () => {
+    const res = await fetch(`${site}/api/connector/publish`, { method: "POST", body: "{}" });
+    res.status === 401
+      ? ok("Live QStash callback", "rejects unsigned calls, so the QStash signing keys are set")
+      : bad("Live QStash callback", `HTTP ${res.status}, expected 401. A 500 usually means a QSTASH_ key or CONNECTOR_BASE_URL is missing in Vercel`);
+  });
+}

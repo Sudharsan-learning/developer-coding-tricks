@@ -48,6 +48,18 @@ export async function uploadShort(videoUrl: string, title: string, description: 
   return { media_id: json.id, url: `https://youtube.com/shorts/${json.id}`, privacy: json.status?.privacyStatus };
 }
 
+/** Sets the custom thumbnail. Needs a verified channel (phone verification); the caller treats a failure as a note. */
+export async function setThumbnail(videoId: string, imageUrl: string) {
+  const img = await fetch(imageUrl);
+  if (!img.ok) throw new Error(`Could not fetch thumbnail: HTTP ${img.status}`);
+  const res = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": img.headers.get("content-type") ?? "image/jpeg" },
+    body: await img.arrayBuffer(),
+  });
+  if (!res.ok) throw new Error(`YouTube thumbnail: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+}
+
 export async function metrics(videoId: string) {
   const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${encodeURIComponent(videoId)}`, {
     headers: { Authorization: `Bearer ${await accessToken()}` },

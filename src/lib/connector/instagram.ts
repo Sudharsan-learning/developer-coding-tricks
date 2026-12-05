@@ -11,13 +11,14 @@ const isInstagramLogin = (t: string) => t.startsWith("IG");
 const base = (t: string) => `https://${isInstagramLogin(t) ? "graph.instagram.com" : "graph.facebook.com"}/${GRAPH_VERSION}`;
 
 /** Step 1: create a Reel container. Instagram fetches video_url itself, so it must be public. */
-export async function createReel(videoUrl: string, caption: string) {
+export async function createReel(videoUrl: string, caption: string, coverUrl?: string) {
   const t = await token();
   const r = await graph<{ id: string }>(base(t), `${userId()}/media`, t, {
     media_type: "REELS",
     video_url: videoUrl,
     caption,
     share_to_feed: "true",
+    ...(coverUrl ? { cover_url: coverUrl } : {}), // the Reel cover; also shown on the profile grid
   }, "POST");
   return r.id;
 }

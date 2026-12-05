@@ -16,6 +16,7 @@ export type PlatformState = {
 export type ScheduledPost = {
   id: string;
   video_url: string;
+  cover_url?: string; // Instagram Reel cover and YouTube thumbnail (the post's thumbnail.jpg)
   caption: string; // Instagram caption and Threads text
   youtube_title?: string;
   youtube_description?: string;

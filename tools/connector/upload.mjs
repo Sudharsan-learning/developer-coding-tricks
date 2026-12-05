@@ -1,5 +1,5 @@
-// Uploads a local .mp4 to Vercel Blob and prints its public URL for schedule_post.
-// Usage: npm run connector:upload -- <file.mp4> [slug]
+// Uploads a local .mp4 (and the thumbnail.jpg next to it) to Vercel Blob and prints the URLs for schedule_post.
+// Usage: npm run connector:upload -- <post_dir>/video.mp4 [slug]
 import "./load-env.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -27,4 +27,10 @@ const blob = await put(`videos/${slug}.mp4`, fs.createReadStream(file), {
   addRandomSuffix: true,
   multipart: true,
 });
-console.log(blob.url);
+const thumb = path.join(path.dirname(path.resolve(file)), "thumbnail.jpg");
+let cover_url;
+if (fs.existsSync(thumb)) {
+  console.error("Uploading thumbnail.jpg as the cover ...");
+  cover_url = (await put(`covers/${slug}.jpg`, fs.createReadStream(thumb), { access: "public", contentType: "image/jpeg", addRandomSuffix: true })).url;
+} else console.error("No thumbnail.jpg next to the video: the post will have no custom cover.");
+console.log(JSON.stringify({ video_url: blob.url, cover_url }, null, 2));
