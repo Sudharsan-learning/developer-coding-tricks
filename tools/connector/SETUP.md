@@ -1,6 +1,6 @@
 # Connector setup: getting every value in `.env.example`
 
-Checked against the official docs on 4 Dec 2026. Dashboards change labels often, so if a button has moved, look for the nearest match.
+Checked against the official docs on 4–5 Dec 2026. Dashboards change labels often, so if a button has moved, look for the nearest match.
 
 Start with `cp .env.example .env` (works in PowerShell and Git Bash). Put each value in `.env` as you get it. Never paste keys into a chat. Every section takes 5–15 minutes.
 
@@ -46,22 +46,25 @@ In the Vercel account that owns `developer-coding-tricks` (not the `sudharsanarb
 1. Project → **Storage → Create Storage → Blob → Continue**.
 2. Access: **Public**. Instagram and Threads download the video from its URL, and this can't be changed later.
 3. Name it `dct-videos`, tick **Add a read-write token env var to this connection**, then **Create**. That adds `BLOB_READ_WRITE_TOKEN` to the project for Production and Preview.
-4. For `.env`: Project → **Settings → Environment Variables → BLOB_READ_WRITE_TOKEN**, reveal and copy it. If it's hidden, run `vercel env pull` with the Vercel CLI signed in to that account.
+4. For `.env`, copy the token itself: a long string starting with `vercel_blob_rw_`, not the store name. It's on the store's **.env.local** tab (**Show secret**) and under Project → **Settings → Environment Variables → BLOB_READ_WRITE_TOKEN**. If it's hidden, run `vercel env pull` with the Vercel CLI signed in to that account.
 
 ## 5. Meta app: Instagram
 
 Needs: @developer_coding_tricks is a **public professional account** (Creator or Business), and you can log in at https://developers.facebook.com as a Meta developer.
 
-1. **My Apps → Create app**. Name `DCT Connector`, your email. Use case: **Other** → app type **Business**. Skipping the business portfolio is fine. If a use case named for Instagram messaging & content is offered, it sets up the same product.
-2. In the app dashboard, find the **Instagram** product → **Set up**. **API setup with Instagram login** appears in the left menu.
-3. Make sure these permissions are added: `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights`. If one is missing, add it under **App Review → Permissions and features**.
-4. Skip section 1 on that page (business login configuration, redirect URL, login URL). It's for letting other people log in through your app, which the connector doesn't do.
-5. First give the account the tester role, which section 2 requires: **App roles → Roles → Add People → Instagram Tester**, enter the username. Accept it while logged in as that account at https://www.instagram.com/accounts/manage_access/ (**Tester invites**).
-6. Back on the API setup page, open **2. Generate access tokens**, add the Instagram account, click **Generate token**, log in to Instagram and allow. Copy the token into `INSTAGRAM_ACCESS_TOKEN`. It usually starts with `IGAA`. A token starting with `EAA` is a Facebook token (from the Graph API Explorer or the Facebook-login setup) and won't work here, and neither will the "Instagram app secret". Dashboard tokens last 60 days, and the connector's daily cron renews them.
-7. `INSTAGRAM_USER_ID`: leave it empty. Once the token is in `.env`, I'll look it up (it's the `user_id` from `/me`).
-8. In **App settings → Basic**, set the Privacy Policy URL to https://developer-coding-tricks.vercel.app/privacy.
+New Meta apps get the **Instagram API with Unified login**. Meta's migration guide says new apps can't set up the older "Instagram login" version. Unified login needs no Facebook Page.
 
-Keep the app in Development mode. No App Review is needed to post to your own account (Standard Access). Limits: 100 API posts per 24 hours; Reels must be 3 s–15 min, at most 300 MB, MP4 with H.264 video and AAC audio, ideally 9:16.
+1. **My Apps → Create app**. Name `DCT Connector`, your email. Use case: **Other** → app type **Business**. The app must belong to a business portfolio, or the Unified login page doesn't appear.
+2. In the app dashboard, open **Instagram → API setup with Unified login**. If it isn't in the left menu, it's under **Use cases → Manage messaging & content on Instagram → Customize**.
+3. **1. Configure your app**: keep the **Instagram API (unified login)** configuration, or create one. Under **Edit permissions**, check it has `instagram_basic` and `instagram_content_publish`, plus `instagram_manage_insights` for `get_metrics`. Open **Preview** to see when its token expires, and pick no expiry if you're offered the choice. Register `https://developer-coding-tricks.vercel.app/` as the redirect URL and **Save**.
+4. **Generate access tokens**, further down the same page: **Add account** invites the Instagram account as an **Instagram Tester**. Accept it on Instagram on the web under **Settings → Website permissions → Apps and websites → Tester invites**, then click **Generate token**.
+5. Copy the token into `INSTAGRAM_ACCESS_TOKEN` straight away, because it's shown only once. It starts with `EAA`. Don't use the app secret.
+6. `INSTAGRAM_USER_ID`: run `npm run connector:check`, and it prints the ID.
+7. In **App settings → Basic**, set the Privacy Policy URL to https://developer-coding-tricks.vercel.app/privacy.
+
+Keep the app in Development mode. Standard Access covers posting to your own account, so no App Review is needed. Limits: 100 API posts per 24 hours; Reels must be 3 s–15 min, at most 300 MB, MP4 with H.264 video and AAC audio, ideally 9:16.
+
+Apps created before the change may still show **API setup with Instagram login**. Its tokens start with `IGAA` and last 60 days. The connector accepts them too, and its daily cron renews them.
 
 ## 6. Meta app: Threads
 

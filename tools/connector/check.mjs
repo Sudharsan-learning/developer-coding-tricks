@@ -54,14 +54,29 @@ await check("Vercel Blob", ["BLOB_READ_WRITE_TOKEN"], async () => {
 
 const ver = env.META_GRAPH_VERSION || "v27.0";
 await check("Instagram", ["INSTAGRAM_ACCESS_TOKEN"], async () => {
-  if (env.INSTAGRAM_ACCESS_TOKEN.startsWith("EAA"))
-    return bad("Instagram", "this is a Facebook token (starts EAA). Use the one from API setup with Instagram login → Generate token (starts IGAA)");
-  const q =new URLSearchParams({ fields: "user_id,username,account_type", access_token: env.INSTAGRAM_ACCESS_TOKEN });
-  const r = await getJson(`https://graph.instagram.com/${ver}/me?${q}`);
-  if (!r.ok) return bad("Instagram", metaError(r.body));
-  const { user_id, username, account_type } = r.body;
-  const idNote = !env.INSTAGRAM_USER_ID ? ` → set INSTAGRAM_USER_ID=${user_id}` : env.INSTAGRAM_USER_ID === String(user_id) ? "" : ` → INSTAGRAM_USER_ID should be ${user_id}`;
-  ok("Instagram", `@${username} (${account_type ?? "type unknown"}), user_id ${user_id}${idNote}`);
+  const t = env.INSTAGRAM_ACCESS_TOKEN;
+  let id, username, note;
+  if (t.startsWith("IG")) {
+    // Instagram Login (older apps): the token is the Instagram account's own.
+    const r = await getJson(`https://graph.instagram.com/${ver}/me?${new URLSearchParams({ fields: "user_id,username", access_token: t })}`);
+    if (!r.ok) return bad("Instagram", metaError(r.body));
+    ({ user_id: id, username } = r.body);
+    note = "Instagram Login";
+  } else {
+    // Unified Login (new apps): the token belongs to a system user with the account assigned to it.
+    const fb = `https://graph.facebook.com/${ver}`;
+    const r = await getJson(`${fb}/me/assigned_instagram_accounts?${new URLSearchParams({ fields: "id,username", access_token: t })}`);
+    if (!r.ok) return bad("Instagram", metaError(r.body));
+    const acct = r.body.data?.find((a) => a.id === env.INSTAGRAM_USER_ID) ?? r.body.data?.[0];
+    if (!acct) return bad("Instagram", "the token works, but no Instagram account is assigned to it");
+    ({ id, username } = acct);
+    const p = await getJson(`${fb}/me/permissions?${new URLSearchParams({ access_token: t })}`);
+    const granted = new Set((p.body.data ?? []).filter((x) => x.status === "granted").map((x) => x.permission));
+    if (!granted.has("instagram_content_publish")) return bad("Instagram", `@${username} found, but the token lacks instagram_content_publish`);
+    note = granted.has("instagram_manage_insights") ? "Unified Login" : "Unified Login; add instagram_manage_insights for get_metrics";
+  }
+  const idNote = !env.INSTAGRAM_USER_ID ? ` → set INSTAGRAM_USER_ID=${id}` : env.INSTAGRAM_USER_ID === String(id) ? "" : ` → INSTAGRAM_USER_ID should be ${id}`;
+  ok("Instagram", `@${username} (${note}), id ${id}${idNote}`);
 });
 
 await check("Threads", ["THREADS_ACCESS_TOKEN"], async () => {
