@@ -11,7 +11,10 @@ const RETRY_SECONDS = 30; // how often to check a Meta container that is still p
 const MAX_ATTEMPTS = 20; // ~10 minutes of checks before giving up
 
 let client: Client | null = null;
-const qstash = () => (client ??= new Client({ token: need("QSTASH_TOKEN") }));
+// QStash has EU and US regions, and a token only works with its own region's URL.
+// Passed explicitly because an empty QSTASH_URL= line in .env would otherwise become the base URL.
+const qstash = () =>
+  (client ??= new Client({ token: need("QSTASH_TOKEN"), baseUrl: process.env.QSTASH_URL || "https://qstash.upstash.io" }));
 
 // Vercel Hobby cron runs once a day (±1 h), so QStash delivers the exact-time call instead.
 async function enqueue(id: string, when: { notBefore: number } | { delay: number }) {
@@ -43,7 +46,7 @@ export async function cancelPost(id: string) {
   if (!post) throw new Error(`No post ${id}`);
   const pending = Object.values(post.platforms).filter((s) => s.state === "scheduled" || s.state === "processing");
   if (!pending.length) throw new Error("Nothing left to cancel: every platform is already published or failed.");
-  if (post.message_id) await qstash().messages.delete(post.message_id).catch(() => {}); // already delivered is fine
+  if (post.message_id) await qstash().messages.cancel(post.message_id).catch(() => {}); // already delivered is fine
   for (const s of pending) s.state = "cancelled";
   await savePost(post);
   return post;

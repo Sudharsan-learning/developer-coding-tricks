@@ -1,5 +1,6 @@
 // Uploads a local .mp4 to Vercel Blob and prints its public URL for schedule_post.
 // Usage: npm run connector:upload -- <file.mp4> [slug]
+import "./load-env.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { put } from "@vercel/blob";

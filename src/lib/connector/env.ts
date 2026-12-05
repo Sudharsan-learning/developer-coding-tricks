@@ -8,4 +8,4 @@ export function need(name: string): string {
 /** Public origin the scheduler calls back to, e.g. https://developer-coding-tricks.vercel.app */
 export const baseUrl = () => need("CONNECTOR_BASE_URL").replace(/\/$/, "");
 
-export const GRAPH_VERSION = process.env.META_GRAPH_VERSION || "v23.0";
+export const GRAPH_VERSION = process.env.META_GRAPH_VERSION || "v27.0"; // latest in Meta's docs, Dec 2026
