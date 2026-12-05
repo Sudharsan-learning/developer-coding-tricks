@@ -57,18 +57,18 @@ Items marked **(auto)** are checked by `npm run audit:site`.
 - [ ] Watch the Vercel build log for warnings.
 - [ ] Audit the live site:
   ```bash
-  npm run audit:site -- https://developercodingtricks.vercel.app
+  npm run audit:site -- https://developer-coding-tricks.vercel.app
   ```
 - [ ] Open the live site once in a private window: the logo loader plays, the search palette opens with Ctrl K, and the brief builder opens your mail app.
 
 ## 7. One-time setup
 
 - [ ] Add the GitHub secret `VERCEL_DEPLOY_HOOK` so the daily rebuild publishes scheduled tips (see `.github/workflows/daily-rebuild.yml`).
-The site runs on `https://developercodingtricks.vercel.app` for now, with no custom domain. That address is already the `url` in `content/site.json`, so canonical URLs, the sitemap and social previews all point to it.
+The site runs on `https://developer-coding-tricks.vercel.app` for now, with no custom domain. That address is already the `url` in `content/site.json`, so canonical URLs, the sitemap and social previews all point to it.
 
-- [ ] In Vercel, confirm the project's production domain is exactly `developercodingtricks.vercel.app`. If Vercel gave it a different name, change `url` in `content/site.json` to match.
+- [ ] In Vercel, confirm the project's production domain is exactly `developer-coding-tricks.vercel.app`. If Vercel gave it a different name, change `url` in `content/site.json` to match.
 - [ ] Google Search Console (https://search.google.com/search-console):
-  1. Add property, choose **URL prefix**, and enter `https://developercodingtricks.vercel.app/`. (The "Domain" option needs DNS access, which a `vercel.app` address doesn't give you.)
+  1. Add property, choose **URL prefix**, and enter `https://developer-coding-tricks.vercel.app/`. (The "Domain" option needs DNS access, which a `vercel.app` address doesn't give you.)
   2. Pick the **HTML tag** method and copy only the code inside `content="..."`.
   3. In Vercel → Project → Settings → Environment Variables, add `GOOGLE_SITE_VERIFICATION` with that code (Production), then redeploy.
   4. Click Verify in Search Console, then go to Sitemaps and submit `sitemap.xml`.

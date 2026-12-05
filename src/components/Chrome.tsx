@@ -8,7 +8,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="wrap header-in">
         <Link href="/" className="logo" aria-label="Developer Coding Tricks, home">
-          <Logo size={26} /> developer_coding_tricks
+          <Logo size={26} /> <span className="logo-word">developer_coding_tricks</span>
         </Link>
         <nav aria-label="Main">
           <Link href="/#about">About</Link>

@@ -10,10 +10,12 @@
     "audit:site": "node scripts/audit-site.mjs",
     "connector:upload": "node --env-file-if-exists=.env tools/connector/upload.mjs",
     "connector:youtube-auth": "node --env-file-if-exists=.env tools/connector/youtube-auth.mjs",
-    "connector:check": "node --env-file-if-exists=.env tools/connector/check.mjs"
+    "connector:check": "node --env-file-if-exists=.env tools/connector/check.mjs",
+    "resume": "python tools/resume/make_resume.py"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource/anton": "5.3.0",
     "@fontsource/fira-code": "5.3.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@upstash/qstash": "2.12.2",
