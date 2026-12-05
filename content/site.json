@@ -1,7 +1,7 @@
 {
   "name": "Sudharsan A",
   "brand": "Developer Coding Tricks",
-  "url": "https://developercodingtricks.vercel.app",
+  "url": "https://developer-coding-tricks.vercel.app",
   "email": "sudharsan77anbu@gmail.com",
   "whatsapp": "",
   "linkedin": "https://www.linkedin.com/in/sudharsan-anbarasan/",
@@ -12,16 +12,20 @@
   "roleShort": "Senior SDE-3",
   "location": "Chennai, India",
   "available": true,
-  "resume": "",
+  "resume": "/resume.pdf",
   "bio": [
-    "I’m a senior software engineer in Chennai with 5+ years of frontend and full-stack work. At Arbaan GT I build Freshworks apps and the integrations around them. Before that, I led a headless e-commerce build at Thilash Services.",
-    "On Instagram I run @developer_coding_tricks: one tested trick a day that replaces a block of code with the line JavaScript, React or CSS already gives you. Every snippet is run before it’s posted.",
-    "I also take freelance projects: websites and React apps with SEO done properly, AI automations with Claude Code, Cowork and scheduled tasks, Freshdesk and Freshservice apps, and integrations that keep your CRM, helpdesk and internal tools in sync."
+    "I’m a Senior SDE-3 at Arbaan GT in Chennai. I build Freshworks apps and the integrations around them, including a migration that moved 80,000+ employee, project and asset records into Freshservice. Before that, I led a 12-month headless e-commerce build at Thilash Services.",
+    "For clients I take on websites and React apps with SEO done properly, Freshdesk and Freshservice apps, integrations that keep your CRM and helpdesk in sync, and AI automations with Claude.",
+    "I also run @developer_coding_tricks, where I post one tested coding tip a day. Every snippet is run before it goes out."
   ],
   "stats": [
     {
       "label": "Years building",
       "value": "5+"
+    },
+    {
+      "label": "Records migrated to Freshservice",
+      "value": "80k+"
     }
   ],
   "skills": [
@@ -180,7 +184,7 @@
     {
       "title": "developer_coding_tricks website",
       "body": "This site: a fast, fully static Next.js site that turns each Instagram tip into a searchable, copyable page. Built with Claude Code, with SEO and security headers set up from the start.",
-      "link": "https://developercodingtricks.vercel.app",
+      "link": "https://developer-coding-tricks.vercel.app",
       "tags": [
         "Next.js",
         "Claude Code",

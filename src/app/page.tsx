@@ -1,36 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
-import HeroDiff, { type DiffDemo } from "@/components/HeroDiff";
+import HeroName from "@/components/HeroName";
 import { TipRows } from "@/components/TipIndex";
 import { AdSlot } from "@/components/Chrome";
-import Circuit from "@/components/Circuit";
 import CopyEmail from "@/components/CopyEmail";
 import ProjectBrief from "@/components/ProjectBrief";
 import WorkExplorer from "@/components/WorkExplorer";
 import { diffStat, getPosts, getPublished, site, toRows } from "@/lib/posts";
-import { highlightLines } from "@/lib/highlight";
 import { jsonLd as toJsonLd } from "@/lib/safe";
 
-const EXT: Record<string, string> = { js: "js", jsx: "jsx", css: "css", html: "html", python: "py", bash: "sh" };
-const HEADLINE = "I help developers write less code.";
+const MARQUEE = ["React", "Next.js", "TypeScript", "Node.js", "Freshdesk", "Freshservice", "Claude", "NestJS", "PostgreSQL", "AWS Lambda", "Docker", "Core Web Vitals"];
+const HEADLINE = "I build fast web apps, Freshworks integrations and AI automations.";
+
+const FAQ: [string, string][] = [
+  ["How do we start?", "Send a short message about what you need, or use the brief builder below to write the email for you. I usually reply within a day."],
+  ["How do you price a project?", "After a quick chat about scope, you get a plan, a timeline and a fixed quote in writing before any work starts."],
+  ["What do you build with?", "React, Next.js and TypeScript on the front end; Node.js, NestJS and REST APIs behind it; the Freshworks Developer Kit for Freshdesk and Freshservice apps; and Claude for AI automations."],
+  ["Will I see progress along the way?", "Yes. You get regular demos while it’s being built, then a clean handover with documentation."],
+];
 
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-export default async function Home() {
+export default function Home() {
   const posts = getPosts();
-  const demos: DiffDemo[] = [];
-  for (const p of posts) {
-    for (const [n, t] of p.tricks.entries()) {
-      if (!t.before || t.before.code.length > 7) continue;
-      demos.push({
-        slug: p.slug,
-        file: `${p.slug.replace(/-/g, "_")}_${n + 1}.${EXT[t.after.lang] ?? "txt"}`,
-        title: t.title,
-        before: await highlightLines(t.before.code, t.before.lang),
-        after: await highlightLines(t.after.code, t.after.lang),
-      });
-    }
-  }
-  demos.sort((a, b) => (b.before.length - b.after.length) - (a.before.length - a.after.length));
   const published = getPublished();
   const deleted = published.reduce((sum, p) => sum + diffStat(p).removed, 0);
   const first = site.name.split(" ")[0];
@@ -59,39 +51,43 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
-      <section className="hero spot">
-        <div className="wrap hero-grid">
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-top">
+            <p className="kicker">{site.roleShort}{site.location ? ` · ${site.location}` : ""}</p>
+            {site.available && <p className="status"><span className="dot" aria-hidden="true" />Taking on freelance projects</p>}
+          </div>
+          <HeroName name={site.name} />
+          <div className="hero-grid">
           <div className="hero-copy">
-            <p className="kicker">
-              <span className="logo-prompt" aria-hidden="true">$</span> whoami
-              <span className="kicker-out">{site.name}, {site.roleShort}{site.location ? `, ${site.location}` : ""}</span>
+            <p className="hero-tag">{HEADLINE}</p>
+            <p className="lede">
+              I’m {first}, a senior software engineer with 5+ years of React and full-stack work. Teams hire me to ship
+              websites that load fast, Freshdesk and Freshservice apps, and Claude-powered automations that take repetitive work off their plate.
             </p>
-            <h1 aria-label={HEADLINE}>
-              {HEADLINE.split(" ").map((w, i) => (
-                <span key={i} className="w" aria-hidden="true" style={{ "--i": i } as React.CSSProperties}>{w}</span>
-              ))}
-            </h1>
-            <p className="lede rise">
-              Hi, I’m {first}. Every day I post one tested trick that swaps a block of code for the line the platform
-              already gives you. By day I’m a senior engineer building websites, React and Freshworks apps, and AI automations with Claude.
-            </p>
-            <div className="actions rise">
+            <div className="actions">
               <Link href="/#hire" className="btn btn-primary">Hire me</Link>
-              <Link href="/tips" className="btn">Browse the tips</Link>
+              <Link href="/#projects" className="btn">See my work</Link>
               {site.resume && <a href={site.resume} className="btn" download>Download résumé</a>}
             </div>
-            {site.available && <p className="status rise"><span className="dot" aria-hidden="true" />Available for freelance projects</p>}
           </div>
-          {demos.length > 0 && <HeroDiff demos={demos} />}
+          <Image className="hero-portrait" src="/portrait.webp" alt={`Portrait of ${site.name}`} width={915} height={881} priority sizes="(max-width: 920px) 80vw, 520px" />
+          </div>
+        </div>
+        <div className="marquee" aria-label="Tools I work with">
+          {[0, 1].map((k) => (
+            <ul key={k} className="marquee-track" aria-hidden={k === 1 || undefined}>
+              {MARQUEE.map((m) => <li key={m}>{m}</li>)}
+            </ul>
+          ))}
         </div>
       </section>
 
-      <div className="wrap board">
-        <Circuit />
+      <div className="wrap">
 
         <section className="section about" id="about" aria-labelledby="about-h">
           <div className="about-copy">
-            <h2 id="about-h" className="node-h">About me</h2>
+            <h2 id="about-h">About <em>me</em></h2>
             {site.bio.map((b) => <p key={b}>{b}</p>)}
           </div>
           <dl className="stats">
@@ -104,11 +100,11 @@ export default async function Home() {
 
         <section className="section" id="tips" aria-labelledby="latest">
           <div className="section-head">
-            <h2 id="latest" className="node-h">Latest tricks</h2>
+            <h2 id="latest">Latest <em>tips</em></h2>
             <Link href="/tips">See all {posts.length}</Link>
           </div>
           <p className="section-lede section-lede-tight">
-            Free, copyable and tested. A new one every day on <a href={site.instagram} rel="noopener noreferrer" target="_blank">{site.handle}</a>.
+            One tested, copyable tip a day, also on <a href={site.instagram} rel="noopener noreferrer" target="_blank">{site.handle}</a>.
           </p>
           <TipRows rows={toRows(published.slice(0, 5))} />
         </section>
@@ -116,7 +112,7 @@ export default async function Home() {
         {site.experience.length > 0 && (
           <section className="section" id="experience" aria-labelledby="exp-h">
             <div className="section-head">
-              <h2 id="exp-h" className="node-h">Where I’ve worked</h2>
+            <h2 id="exp-h">Where I’ve <em>worked</em></h2>
               {site.resume && <a href={site.resume} download>Download résumé (PDF)</a>}
             </div>
             <ol className="jobs">
@@ -143,8 +139,8 @@ export default async function Home() {
 
         {site.projects.length > 0 && (
           <section className="section" id="projects" aria-labelledby="proj-h">
-            <h2 id="proj-h" className="node-h">Selected work</h2>
-            <p className="section-lede">A selection of projects I’ve built, with client details left out. Pick a skill to see where I used it.</p>
+            <h2 id="proj-h">Selected <em>work</em></h2>
+            <p className="section-lede">Projects I’ve shipped, with client names left out. Pick a skill to see where I used it.</p>
             <WorkExplorer skills={site.skills} projects={site.projects} />
           </section>
         )}
@@ -152,14 +148,13 @@ export default async function Home() {
         <AdSlot />
 
         <section className="section" id="hire" aria-labelledby="hire-h">
-          <h2 id="hire-h" className="node-h">Hire me for your next project</h2>
+            <h2 id="hire-h">How I can <em>help</em></h2>
           <p className="section-lede">
-            Five years of shipping client-facing apps and integrations, now available for your project. Tell me what
-            you need, and I’ll reply with a plan, a timeline and a fixed quote.
+            Four kinds of work, each scoped up front. Tell me what you need and I’ll reply with a plan, a timeline and a fixed quote.
           </p>
           <div className="services">
             {site.services.map((s) => (
-              <article key={s.title} className="service spot">
+              <article key={s.title} className="service">
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
                 <ul>{s.includes.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -173,12 +168,24 @@ export default async function Home() {
           </ol>
         </section>
 
+        <section className="section" id="faq" aria-labelledby="faq-h">
+            <h2 id="faq-h">Common <em>questions</em></h2>
+          <div className="faq">
+            {FAQ.map(([q, a], i) => (
+              <details key={q} open={i === 0}>
+                <summary><span className="faq-n">{String(i + 1).padStart(2, "0")}</span>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section className="section" id="contact" aria-labelledby="contact-h">
           <div className="contact">
             <div className="contact-top">
             <div>
-              <h2 id="contact-h" className="node-h">Have a project in mind?</h2>
-              <p>Pick what you need below and I’ll get a ready-made email, or just copy my address. Email works best, and I usually reply within a day.</p>
+            <h2 id="contact-h">Let’s <em>talk</em></h2>
+              <p>Pick what you need below to get a ready-made email, or copy my address. I usually reply within a day.</p>
               {site.email && <CopyEmail email={site.email} />}
             </div>
             {channels.length > 0 && (
