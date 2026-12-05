@@ -12,8 +12,9 @@ export async function GET(req: Request) {
   const result: Record<string, string> = {};
   for (const [name, api] of [["instagram", instagram], ["threads", threads]] as const) {
     try {
-      await setToken(name, await api.refreshToken());
-      result[name] = "refreshed";
+      const fresh = await api.refreshToken();
+      if (fresh) await setToken(name, fresh);
+      result[name] = fresh ? "refreshed" : "no refresh needed";
     } catch (e) {
       result[name] = e instanceof Error ? e.message : String(e);
     }

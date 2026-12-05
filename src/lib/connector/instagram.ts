@@ -2,14 +2,18 @@ import { GRAPH_VERSION, need } from "./env";
 import { graph, type ContainerStatus } from "./graph";
 import { getToken } from "./store";
 
-// "Instagram API with Instagram Login": no Facebook Page needed.
-const BASE = `https://graph.instagram.com/${GRAPH_VERSION}`;
+// Two Meta setups, told apart by the token. Neither needs a Facebook Page, and the Reels requests are the same.
+// - "Instagram API with Unified Login" (new apps): system-user token (EAA…) on graph.facebook.com.
+// - "Instagram API with Instagram Login" (older apps only): Instagram User token (IG…) on graph.instagram.com.
 const token = () => getToken("instagram", "INSTAGRAM_ACCESS_TOKEN");
 const userId = () => need("INSTAGRAM_USER_ID");
+const isInstagramLogin = (t: string) => t.startsWith("IG");
+const base = (t: string) => `https://${isInstagramLogin(t) ? "graph.instagram.com" : "graph.facebook.com"}/${GRAPH_VERSION}`;
 
 /** Step 1: create a Reel container. Instagram fetches video_url itself, so it must be public. */
 export async function createReel(videoUrl: string, caption: string) {
-  const r = await graph<{ id: string }>(BASE, `${userId()}/media`, await token(), {
+  const t = await token();
+  const r = await graph<{ id: string }>(base(t), `${userId()}/media`, t, {
     media_type: "REELS",
     video_url: videoUrl,
     caption,
@@ -19,7 +23,8 @@ export async function createReel(videoUrl: string, caption: string) {
 }
 
 export async function containerStatus(containerId: string) {
-  const r = await graph<{ status_code: ContainerStatus; status?: string }>(BASE, containerId, await token(), {
+  const t = await token();
+  const r = await graph<{ status_code: ContainerStatus; status?: string }>(base(t), containerId, t, {
     fields: "status_code,status",
   });
   return { status: r.status_code, error: r.status };
@@ -28,22 +33,29 @@ export async function containerStatus(containerId: string) {
 /** Step 2: publish a FINISHED container. Returns the media id and its public link. */
 export async function publish(containerId: string) {
   const t = await token();
-  const { id } = await graph<{ id: string }>(BASE, `${userId()}/media_publish`, t, { creation_id: containerId }, "POST");
+  const { id } = await graph<{ id: string }>(base(t), `${userId()}/media_publish`, t, { creation_id: containerId }, "POST");
   // Already live at this point, so a failed link lookup must not mark the post failed.
-  const { permalink } = await graph<{ permalink?: string }>(BASE, id, t, { fields: "permalink" }).catch(() => ({ permalink: undefined }));
+  const { permalink } = await graph<{ permalink?: string }>(base(t), id, t, { fields: "permalink" }).catch(() => ({ permalink: undefined }));
   return { media_id: id, url: permalink };
 }
 
+/** Needs instagram_manage_insights (Unified Login) or instagram_business_manage_insights (Instagram Login). */
 export async function metrics(mediaId: string) {
-  const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(BASE, `${mediaId}/insights`, await token(), {
+  const t = await token();
+  const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(base(t), `${mediaId}/insights`, t, {
     metric: "views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time",
   });
   return Object.fromEntries(r.data.map((m) => [m.name, m.values[0]?.value ?? null]));
 }
 
-/** Long-lived tokens last 60 days; refreshing returns a new one valid for another 60. */
-export async function refreshToken() {
-  const r = await graph<{ access_token: string }>("https://graph.instagram.com", "refresh_access_token", await token(), {
+/**
+ * Instagram Login tokens last 60 days, and refreshing returns one valid for another 60.
+ * A Unified Login token's expiry is set by the app's login configuration, so there is nothing to refresh: null.
+ */
+export async function refreshToken(): Promise<string | null> {
+  const t = await token();
+  if (!isInstagramLogin(t)) return null;
+  const r = await graph<{ access_token: string }>("https://graph.instagram.com", "refresh_access_token", t, {
     grant_type: "ig_refresh_token",
   });
   return r.access_token;
