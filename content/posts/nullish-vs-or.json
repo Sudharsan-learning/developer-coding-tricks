@@ -1,0 +1,59 @@
+{
+ "slug": "nullish-vs-or",
+ "date": "2026-12-13",
+ "topic": "JavaScript",
+ "title": "|| vs ?? in JavaScript: Why qty 0 Becomes 1",
+ "sub": "JS bug",
+ "intro": "|| vs ?? in JavaScript: why quantity 0 becomes 1 in your cart 🛒",
+ "tricks": [
+  {
+   "eyebrow": "Bug",
+   "title": "|| treats 0 as missing",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "const qty = item.qty || 1;",
+     "// qty 0 → 1"
+    ],
+    "lang": "js"
+   }
+  },
+  {
+   "eyebrow": "Fix",
+   "title": "Use ??",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "const qty = item.qty ?? 1;",
+     "// qty 0 → 0"
+    ],
+    "lang": "js"
+   }
+  },
+  {
+   "eyebrow": "Tip",
+   "title": "With ?.",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "const city = user?.address?.city ?? '—';"
+    ],
+    "lang": "js"
+   }
+  }
+ ],
+ "caption": "|| vs ?? in JavaScript: why quantity 0 becomes 1 in your cart 🛒\n\nconst qty = item.qty || 1; → qty 0 becomes 1 ❌\n|| treats 0 and '' as missing.\n\nFix:\nconst qty = item.qty ?? 1; → stays 0 ✓\nOnly null and undefined fall back.\n\nPair it with ?. for deep values:\nuser?.address?.city ?? '—'\n\nComment ?? if you'll switch today 👇\nFollow @developer_coding_tricks: one AI dev trick a day.",
+ "hashtags": "#javascript #typescript #webdevelopment #coding #developer",
+ "sources": [
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+ ],
+ "alt": "|| vs ?? in JavaScript: Why qty 0 Becomes 1: short video by @developer_coding_tricks",
+ "slides": 6,
+ "series": null
+}

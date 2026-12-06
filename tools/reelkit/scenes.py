@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 FONT = pathlib.Path(__file__).parent / 'fonts/node_modules/@fontsource/fira-code/files'
 FPS = 30
 
-CSS = ''.join(f"@font-face{{font-family:'Fira Code';font-weight:{w};src:url('file://{FONT}/fira-code-latin-{w}-normal.woff2')}}" for w in (400, 500, 600, 700)) + r'''
+CSS = ''.join(f"@font-face{{font-family:'Fira Code';font-weight:{w};src:url('{FONT.as_uri()}/fira-code-latin-{w}-normal.woff2')}}" for w in (400, 500, 600, 700)) + r'''
 :root{--bg:#0D1117;--s:#161B22;--s2:#1C2128;--line:#30363D;--mut:#8B949E;--tx:#E6EDF3;--red:#FF7B72;--redd:#F85149;--grn:#3FB950;--teal:#39C5CF;--blue:#58A6FF;--amb:#E3B341;--glow:rgba(248,81,73,.45);--glowbg:rgba(248,81,73,.22)}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:360px;height:640px;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Fira Code','Noto Color Emoji',monospace;font-variant-ligatures:none}
@@ -121,7 +121,7 @@ const S = {
        return `<div style="padding:0 8px;border-radius:6px;${st(ap(lt, .2 + i * .15), 6)};${on ? 'background:rgba(57,197,207,.16);color:var(--teal);font-weight:700;box-shadow:0 0 0 1px var(--teal) inset' : ''}">${it.endsWith('/') ? '📁' : '📄'} ${it}${on ? ' ←' : ''}</div>`; }).join('')}</div>
        <div class="mut" style="font-size:12px;margin-top:12px;${st(ap(lt, (p.at || 1.2) + .3))}">${p.sub}</div>`,
   filecard: (p, lt) => `<div class="term" style="${st(ap(lt,0))}"><div class="tb"><i></i><i></i><i></i><span style="margin-left:8px;font-size:11px" class="mut">${p.file}</span></div><div class="bd" style="font-size:14px">${p.lines.map((l, i) =>
-       `<div style="${st(ap(lt, .3 + i * (p.gap || .45)), 6)};${l.startsWith('#') ? 'color:var(--teal);margin-top:' + (i ? '10px' : '0') : ''}">${l}</div>`).join('')}</div></div>
+       `<div style="${st(ap(lt, (p.d0 ?? .3) + i * (p.gap || .45)), 6)};white-space:pre;${l.startsWith('#') ? 'color:var(--teal);margin-top:' + (i ? '10px' : '0') : ''}">${l}</div>`).join('')}</div></div>
        ${p.sub ? `<div class="mut" style="font-size:12px;margin-top:12px;${st(ap(lt, 1.6))}">${p.sub}</div>` : ''}`,
   prompt: (p, lt) => { const n = Math.floor(Math.max(0, lt - .5) * (p.cps || 55)), txt = p.text.slice(0, n), typing = n < p.text.length;
      return `<div style="display:flex;align-items:center;gap:12px;${st(ap(lt,0))}"><div style="width:44px;height:44px;border-radius:50%;background:var(--teal);color:#071318;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700">${p.n}</div>
@@ -165,8 +165,8 @@ PAGE = f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style>
 
 def build(d):
     d = pathlib.Path(d).resolve()
-    R = json.loads((d / 'scenes.json').read_text())
-    tmp = pathlib.Path(tempfile.mkdtemp()); page = tmp / 'p.html'; page.write_text(PAGE)
+    R = json.loads((d / 'scenes.json').read_text(encoding='utf-8'))
+    tmp = pathlib.Path(tempfile.mkdtemp()); page = tmp / 'p.html'; page.write_text(PAGE, encoding='utf-8')
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 360, 'height': 640}, device_scale_factor=3)
         pg.goto(page.as_uri()); pg.evaluate('document.fonts.ready')

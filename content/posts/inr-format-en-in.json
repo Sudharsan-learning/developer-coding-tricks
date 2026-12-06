@@ -1,0 +1,63 @@
+{
+ "slug": "inr-format-en-in",
+ "date": "2026-12-07",
+ "topic": "JavaScript",
+ "title": "Format Rupees the Indian Way: ₹1,00,000 in JavaScript",
+ "sub": "Code fix",
+ "intro": "₹100,000 or ₹1,00,000? Format rupees the Indian way in JavaScript 🇮🇳",
+ "tricks": [
+  {
+   "eyebrow": "Wrong",
+   "title": "US grouping",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "`₹${n.toLocaleString('en-US')}`",
+     "// ₹100,000"
+    ],
+    "lang": "js"
+   }
+  },
+  {
+   "eyebrow": "Fix",
+   "title": "Indian grouping",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "new Intl.NumberFormat('en-IN', {",
+     "  style: 'currency', currency: 'INR'",
+     "}).format(100000)",
+     "// ₹1,00,000.00"
+    ],
+    "lang": "js"
+   }
+  },
+  {
+   "eyebrow": "Tip",
+   "title": "No paise",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "{ style: 'currency', currency: 'INR',",
+     "  maximumFractionDigits: 0 }",
+     "// ₹1,00,000"
+    ],
+    "lang": "js"
+   }
+  }
+ ],
+ "caption": "₹100,000 or ₹1,00,000? Format rupees the Indian way in JavaScript 🇮🇳\n\nAI often writes toLocaleString('en-US'), which groups digits the US way.\n\nFix in one line:\nnew Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(100000)\n→ ₹1,00,000.00\n\nNo paise? Add maximumFractionDigits: 0\n\nLakhs and crores, built in. No library.\n\nComment INR and I'll send the snippet 👇\nFollow @developer_coding_tricks: one AI dev trick a day.",
+ "hashtags": "#javascript #webdevelopment #coding #india #developer",
+ "sources": [
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+ ],
+ "alt": "Format Rupees the Indian Way: ₹1,00,000 in JavaScript: short video by @developer_coding_tricks",
+ "slides": 6,
+ "series": null
+}

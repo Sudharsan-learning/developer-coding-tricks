@@ -1,0 +1,63 @@
+{
+ "slug": "agents-md-3-rules",
+ "date": "2026-12-10",
+ "topic": "AI",
+ "series": "AGENTS.md",
+ "title": "AGENTS.md: 3 Rules That Make AI Follow Your Code Style",
+ "sub": "AGENTS.md · Part 2",
+ "intro": "AI ignoring your code style? Add these 3 rules to AGENTS.md 📄",
+ "tricks": [
+  {
+   "eyebrow": "Rule 1",
+   "title": "Commands",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "# Commands",
+     "npm test",
+     "npm run lint"
+    ],
+    "lang": "markdown"
+   }
+  },
+  {
+   "eyebrow": "Rule 2",
+   "title": "Style",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "# Style",
+     "camelCase · named exports",
+     "No any. No default export."
+    ],
+    "lang": "markdown"
+   }
+  },
+  {
+   "eyebrow": "Rule 3",
+   "title": "Never",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "# Never",
+     "Edit .env or migrations/",
+     "Add packages without asking"
+    ],
+    "lang": "markdown"
+   }
+  }
+ ],
+ "caption": "AI ignoring your code style? Add these 3 rules to AGENTS.md 📄\n\nAI coding agents read AGENTS.md before they write code.\n\n1. Commands: how to test and lint (npm test, npm run lint)\n2. Style: naming, exports, what not to use\n3. Never: files AI must not touch (.env, migrations) and no new packages without asking\n\nComment AGENTS and I'll send a starter file 👇\nFollow @developer_coding_tricks: one AI dev trick a day.",
+ "hashtags": "#ai #cursor #githubcopilot #programming #developer",
+ "sources": [
+  "https://agents.md/"
+ ],
+ "alt": "AGENTS.md: 3 Rules That Make AI Follow Your Code Style: short video by @developer_coding_tricks",
+ "slides": 6
+}

@@ -1,6 +1,6 @@
 """Voice chain used by make_reel.py: high-pass, de-mud, presence, air, de-esser, compressor."""
-import os, pathlib, subprocess
-SCR = pathlib.Path(os.environ.get("SCRATCH", "/tmp/reelkit")); SCR.mkdir(parents=True, exist_ok=True)
+import os, pathlib, subprocess, tempfile
+SCR = pathlib.Path(os.environ.get("SCRATCH") or pathlib.Path(tempfile.gettempdir()) / "reelkit"); SCR.mkdir(parents=True, exist_ok=True)
 
 
 def voice_chain(src, dst):
