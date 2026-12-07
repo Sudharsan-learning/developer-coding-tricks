@@ -9,6 +9,7 @@ import { getPost, savePost, withLock, type Platform, type PlatformState, type Sc
 export const PUBLISH_PATH = "/api/connector/publish";
 const RETRY_SECONDS = 30; // how often to check a Meta container that is still processing
 const MAX_ATTEMPTS = 20; // ~10 minutes of checks before giving up
+const MAX_DELAY_SECONDS = 7 * 24 * 60 * 60; // QStash free plan: maxDelay is 7 days
 
 let client: Client | null = null;
 // QStash has EU and US regions, and a token only works with its own region's URL.
@@ -27,6 +28,13 @@ export type NewPost = Pick<ScheduledPost, "video_url" | "cover_url" | "caption" 
 };
 
 export async function schedulePost(input: NewPost) {
+  const at = Math.floor(Date.parse(input.publish_at) / 1000);
+  const ahead = at - Date.now() / 1000;
+  // Checked before saving, so a time QStash would refuse never leaves a post that looks scheduled but has no timer.
+  if (ahead > MAX_DELAY_SECONDS) {
+    const from = new Date((at - MAX_DELAY_SECONDS) * 1000).toISOString();
+    throw new Error(`publish_at is more than 7 days ahead (the QStash limit). Schedule it after ${from}.`);
+  }
   const post: ScheduledPost = {
     ...input,
     id: randomUUID(),
@@ -35,8 +43,15 @@ export async function schedulePost(input: NewPost) {
     created_at: new Date().toISOString(),
   };
   await savePost(post); // saved before enqueueing, so an immediate delivery finds it
-  const at = Math.floor(Date.parse(input.publish_at) / 1000);
-  post.message_id = await enqueue(post.id, at > Date.now() / 1000 ? { notBefore: at } : { delay: 0 });
+  try {
+    post.message_id = await enqueue(post.id, ahead > 0 ? { notBefore: at } : { delay: 0 });
+  } catch (e) {
+    // No timer means it would never publish: record that instead of leaving it "scheduled".
+    const error = `Not scheduled: ${e instanceof Error ? e.message : String(e)}`;
+    for (const s of Object.values(post.platforms)) Object.assign(s, { state: "failed", error });
+    await savePost(post);
+    throw new Error(error);
+  }
   await savePost(post);
   return post;
 }
