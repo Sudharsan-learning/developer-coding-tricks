@@ -79,6 +79,24 @@ await check("Instagram", ["INSTAGRAM_ACCESS_TOKEN"], async () => {
   ok("Instagram", `@${username} (${note}), id ${id}${idNote}`);
 });
 
+await check("Facebook Page", ["FACEBOOK_PAGE_ACCESS_TOKEN"], async () => {
+  const fb = `https://graph.facebook.com/${ver}`;
+  const t = env.FACEBOOK_PAGE_ACCESS_TOKEN;
+  const r = await getJson(`${fb}/me?${new URLSearchParams({ fields: "id,name", access_token: t })}`);
+  if (!r.ok) return bad("Facebook Page", metaError(r.body));
+  const { id, name } = r.body;
+  // A Page token's /me is the Page. A user token's /me is a person, and posting needs the Page's own token.
+  const d = await getJson(`${fb}/debug_token?${new URLSearchParams({ input_token: t, access_token: t })}`);
+  const info = d.body.data ?? {};
+  if (info.type && info.type !== "PAGE") return bad("Facebook Page", `this is a ${info.type} token for ${name}; use the Page access token from /me/accounts`);
+  const scopes = new Set(info.scopes ?? []);
+  const missing = ["pages_show_list", "pages_read_engagement", "pages_manage_posts"].filter((s) => info.scopes && !scopes.has(s));
+  const expires = info.expires_at === 0 ? "never expires" : info.expires_at ? `expires ${new Date(info.expires_at * 1000).toISOString().slice(0, 10)}` : "expiry unknown";
+  const idNote = !env.FACEBOOK_PAGE_ID ? ` → set FACEBOOK_PAGE_ID=${id}` : env.FACEBOOK_PAGE_ID === String(id) ? "" : ` → FACEBOOK_PAGE_ID should be ${id}`;
+  if (missing.length) return bad("Facebook Page", `"${name}" found, but the token lacks ${missing.join(", ")}`);
+  ok("Facebook Page", `"${name}", id ${id}, ${expires}${idNote}`);
+});
+
 await check("Threads", ["THREADS_ACCESS_TOKEN"], async () => {
   const q = new URLSearchParams({ fields: "id,username", access_token: env.THREADS_ACCESS_TOKEN });
   const r = await getJson(`https://graph.threads.net/v1.0/me?${q}`);

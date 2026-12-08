@@ -1,12 +1,13 @@
 import { Redis } from "@upstash/redis";
 import { need } from "./env";
 
-export const PLATFORMS = ["instagram", "youtube", "threads"] as const;
+// "instagram" is the Reel (kept as the name so earlier posts still read); the rest are extra places for the same video.
+export const PLATFORMS = ["instagram", "instagram_story", "facebook_reel", "facebook_story", "youtube", "threads"] as const;
 export type Platform = (typeof PLATFORMS)[number];
 
 export type PlatformState = {
   state: "scheduled" | "processing" | "published" | "failed" | "cancelled";
-  container_id?: string; // Meta media container, kept between retries while it processes
+  container_id?: string; // Meta media container (or Facebook video id), kept between retries while it processes
   media_id?: string;
   url?: string;
   error?: string;
@@ -17,7 +18,7 @@ export type ScheduledPost = {
   id: string;
   video_url: string;
   cover_url?: string; // Instagram Reel cover and YouTube thumbnail (the post's thumbnail.jpg)
-  caption: string; // Instagram caption and Threads text
+  caption: string; // Instagram caption, Facebook Reel description and Threads text (Stories have none)
   youtube_title?: string;
   youtube_description?: string;
   publish_at: string; // ISO time
