@@ -1,0 +1,57 @@
+{
+ "slug": "read-the-ai-diff",
+ "date": "2026-12-08",
+ "topic": "AI",
+ "title": "Read the Diff: The 30-Second Habit Before Accepting AI Code",
+ "sub": "AI habit",
+ "intro": "Accepting AI code without reading it? Do this 30-second check first 🔍",
+ "tricks": [
+  {
+   "eyebrow": "Step 1",
+   "title": "Read the diff",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "git diff --stat"
+    ],
+    "lang": "bash"
+   }
+  },
+  {
+   "eyebrow": "Step 2",
+   "title": "Check 3 things",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "Anything deleted?",
+     "New npm packages?",
+     "Auth, payments, secrets?"
+    ],
+    "lang": "text"
+   }
+  },
+  {
+   "eyebrow": "Step 3",
+   "title": "Ask the AI",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "What did you change that I didn't ask for?"
+    ],
+    "lang": "text"
+   }
+  }
+ ],
+ "caption": "Accepting AI code without reading it? Do this 30-second check first 🔍\n\nAI wrote 200 lines. You read zero. That's the bug.\n\n1. Run git diff --stat and read every change\n2. Check 3 things: anything deleted? new npm packages? auth, payments or secrets touched?\n3. Ask the AI: \"What did you change that I didn't ask for?\"\n\nSave this 🔖 Comment DIFF if you'll try it today 👇\nFollow @developer_coding_tricks: one AI dev trick a day.",
+ "hashtags": "#ai #git #codereview #programming #developer",
+ "sources": [],
+ "alt": "Read the Diff: The 30-Second Habit Before Accepting AI Code: short video by @developer_coding_tricks",
+ "slides": 6,
+ "series": null
+}

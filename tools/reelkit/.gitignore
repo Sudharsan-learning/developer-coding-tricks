@@ -1,3 +1,4 @@
 models/
 fonts/
 __pycache__/
+.venv/

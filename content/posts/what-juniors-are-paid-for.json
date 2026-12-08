@@ -1,0 +1,55 @@
+{
+ "slug": "what-juniors-are-paid-for",
+ "date": "2026-12-12",
+ "topic": "Career",
+ "title": "AI Writes Code. What Is a Junior Developer Paid For?",
+ "sub": "AI era",
+ "intro": "AI writes code. So what is a junior developer still paid for? 🤔",
+ "tricks": [
+  {
+   "eyebrow": "Skill 1",
+   "title": "Reading code",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "Spot the bug AI missed"
+    ],
+    "lang": "text"
+   }
+  },
+  {
+   "eyebrow": "Skill 2",
+   "title": "Asking why",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "Clarify before you build"
+    ],
+    "lang": "text"
+   }
+  },
+  {
+   "eyebrow": "Skill 3",
+   "title": "Owning it",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "Logs · bugs · fixes"
+    ],
+    "lang": "text"
+   }
+  }
+ ],
+ "caption": "AI writes code. So what is a junior developer still paid for? 🤔\n\n3 skills AI can't own for you:\n\n1. Reading code fast and spotting what's wrong\n2. Asking the right question before anything gets built\n3. Owning it after it ships: logs, bugs, fixes\n\nComment 1, 2 or 3: which one are you working on? 👇\nFollow @developer_coding_tricks: one AI dev trick a day.",
+ "hashtags": "#softwareengineer #ai #career #programming #developer",
+ "sources": [],
+ "alt": "AI Writes Code. What Is a Junior Developer Paid For?: short video by @developer_coding_tricks",
+ "slides": 6,
+ "series": null
+}

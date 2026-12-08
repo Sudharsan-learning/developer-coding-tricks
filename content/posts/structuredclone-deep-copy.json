@@ -1,0 +1,47 @@
+{
+ "slug": "structuredclone-deep-copy",
+ "date": "2026-12-11",
+ "topic": "JavaScript",
+ "title": "Stop Deep Copying with JSON: Use structuredClone()",
+ "sub": "JS fix",
+ "intro": "JSON.parse(JSON.stringify()) breaks your dates. Use structuredClone() 👇",
+ "tricks": [
+  {
+   "eyebrow": "Bug",
+   "title": "JSON copy breaks Dates",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "const copy = JSON.parse(JSON.stringify(order));",
+     "copy.date.getTime(); // TypeError"
+    ],
+    "lang": "js"
+   }
+  },
+  {
+   "eyebrow": "Fix",
+   "title": "structuredClone",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "const copy = structuredClone(order);",
+     "copy.date.getTime(); // works"
+    ],
+    "lang": "js"
+   }
+  }
+ ],
+ "caption": "JSON.parse(JSON.stringify()) breaks your dates. Use structuredClone() 👇\n\nA JSON deep copy silently changes your data:\n📅 Date → string\n🗺️ Map, Set → {}\n❓ undefined → dropped\n\nFix:\nconst copy = structuredClone(order);\n\nBuilt into browsers and Node 17+. No lodash needed.\n\nSave this 🔖 Comment CLONE if you still use the JSON trick 👇\nFollow @developer_coding_tricks: one AI dev trick a day.",
+ "hashtags": "#javascript #webdevelopment #nodejs #coding #developer",
+ "sources": [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone",
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+ ],
+ "alt": "Stop Deep Copying with JSON: Use structuredClone(): short video by @developer_coding_tricks",
+ "slides": 6,
+ "series": null
+}

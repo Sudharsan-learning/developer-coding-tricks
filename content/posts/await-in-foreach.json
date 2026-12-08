@@ -1,0 +1,62 @@
+{
+ "slug": "await-in-foreach",
+ "date": "2026-12-09",
+ "topic": "JavaScript",
+ "title": "await Inside forEach Doesn't Wait: Fix It with for...of",
+ "sub": "JS bug",
+ "intro": "await inside forEach doesn't wait. Here's the fix 👇",
+ "tricks": [
+  {
+   "eyebrow": "Bug",
+   "title": "forEach ignores await",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "users.forEach(async (u) => {",
+     "  await saveUser(u);",
+     "});",
+     "console.log('done'); // runs first"
+    ],
+    "lang": "js"
+   }
+  },
+  {
+   "eyebrow": "Fix 1",
+   "title": "One by one",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "for (const u of users) {",
+     "  await saveUser(u);",
+     "}"
+    ],
+    "lang": "js"
+   }
+  },
+  {
+   "eyebrow": "Fix 2",
+   "title": "All at once",
+   "note": "",
+   "before": null,
+   "after": {
+    "label": "",
+    "code": [
+     "await Promise.all(users.map(saveUser));"
+    ],
+    "lang": "js"
+   }
+  }
+ ],
+ "caption": "await inside forEach doesn't wait. Here's the fix 👇\n\nusers.forEach(async u => await saveUser(u)) fires every call and moves on, so 'done' logs first.\n\nOne by one:\nfor (const u of users) { await saveUser(u); }\n\nAll at once:\nawait Promise.all(users.map(saveUser));\n\nComment LOOP if AI ever wrote this for you 👇\nFollow @developer_coding_tricks: one AI dev trick a day.",
+ "hashtags": "#javascript #nodejs #webdevelopment #coding #ai",
+ "sources": [
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach"
+ ],
+ "alt": "await Inside forEach Doesn't Wait: Fix It with for...of: short video by @developer_coding_tricks",
+ "slides": 6,
+ "series": null
+}

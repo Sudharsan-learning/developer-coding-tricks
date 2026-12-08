@@ -12,7 +12,7 @@ def trim(a, thr=0.01):
 
 
 def main():
-    D = json.load(open(sys.argv[1])); prefix = sys.argv[2]
+    D = json.load(open(sys.argv[1], encoding="utf-8")); prefix = sys.argv[2]
     vs = style(D["voice"], D.get("blend")); t = D.get("lead", 0.12); pieces = []; out_lines = []
     for line in D["lines"]:
         spoken = line
