@@ -1,6 +1,7 @@
 import { Client } from "@upstash/qstash";
 import { randomUUID } from "node:crypto";
 import { baseUrl, need } from "./env";
+import * as facebook from "./facebook";
 import * as instagram from "./instagram";
 import * as threads from "./threads";
 import * as youtube from "./youtube";
@@ -77,9 +78,20 @@ async function step(p: Platform, s: PlatformState, post: ScheduledPost): Promise
     if (post.cover_url) await youtube.setThumbnail(r.media_id, post.cover_url).catch((e: Error) => notes.push(e.message));
     return { state: "published", media_id: r.media_id, url: r.url, note: notes.join("; ") || undefined };
   }
-  const api = p === "instagram" ? instagram : threads;
+  if (p === "facebook_reel" || p === "facebook_story") {
+    const kind = p === "facebook_reel" ? "reel" : "story";
+    if (!s.container_id) return { state: "processing", container_id: await facebook.startUpload(kind, post.video_url) };
+    const { status, error } = await facebook.uploadStatus(s.container_id);
+    if (status === "waiting") return { ...s, state: "processing" };
+    if (status === "error") return { ...s, state: "failed", error: `Facebook ${kind}: ${error ?? "upload failed"}` };
+    return { ...s, state: "published", ...(await facebook.finish(kind, s.container_id, post.caption)) };
+  }
+  const api = p === "threads" ? threads : instagram;
   if (!s.container_id) {
-    const id = p === "instagram" ? await instagram.createReel(post.video_url, post.caption, post.cover_url) : await threads.createVideo(post.video_url, post.caption);
+    const id =
+      p === "instagram" ? await instagram.createReel(post.video_url, post.caption, post.cover_url)
+      : p === "instagram_story" ? await instagram.createStory(post.video_url)
+      : await threads.createVideo(post.video_url, post.caption);
     return { state: "processing", container_id: id };
   }
   const { status, error } = await api.containerStatus(s.container_id);

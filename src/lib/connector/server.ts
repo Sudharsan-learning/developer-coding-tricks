@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { rehostVideo } from "./blob";
+import * as facebook from "./facebook";
 import * as instagram from "./instagram";
 import { cancelPost, schedulePost } from "./scheduler";
 import { getPost, listPosts, PLATFORMS } from "./store";
@@ -34,15 +35,16 @@ export function createServer() {
   server.registerTool("schedule_post", {
     title: "Schedule post",
     description:
-      "Schedule one video to Instagram (Reel, shared to feed), YouTube (Short, category 28) and/or Threads at an exact time. " +
+      "Schedule one video at an exact time to any of: instagram (Reel, shared to feed), instagram_story, facebook_reel and facebook_story (the Facebook Page), " +
+      "youtube (Short, category 28) and threads. For a reel posted everywhere use all six. Stories have no caption and must be 60 s or shorter. " +
       "Only call this after the owner has approved this specific post. QStash can delay at most 7 days ahead on the free plan. " +
       "YouTube titles should end with #shorts.",
     inputSchema: {
       video_url: z.url().describe("Public URL of the .mp4, e.g. from upload_video"),
       cover_url: z.url().optional().describe("Public URL of the post's thumbnail.jpg: Instagram Reel cover and YouTube thumbnail. Always send it when the post has a thumbnail."),
-      caption: z.string().min(1).max(2200).describe("Instagram caption; also the Threads text"),
+      caption: z.string().min(1).max(2200).describe("Instagram caption; also the Facebook Reel description and the Threads text"),
       publish_at: z.iso.datetime({ offset: true }).describe("When to post, with offset, e.g. 2026-12-05T19:00:00+05:30"),
-      platforms: z.array(z.enum(PLATFORMS)).min(1),
+      platforms: z.array(z.enum(PLATFORMS)).min(1).describe("Where to post: instagram = Reel; instagram_story, facebook_reel, facebook_story, youtube, threads"),
       youtube_title: z.string().max(100).optional(),
       youtube_description: z.string().max(5000).optional(),
     },
@@ -74,7 +76,7 @@ export function createServer() {
 
   server.registerTool("get_metrics", {
     title: "Get metrics",
-    description: "Views, reach, likes, comments, shares and saves for a published post on every platform it went to. Instagram includes average watch time in ms.",
+    description: "Views, reach, likes, comments, shares and saves for a published post on every platform it went to. Instagram includes average watch time in ms. Instagram Story insights only exist for 24 hours; Facebook Stories have none.",
     inputSchema: { id: z.string().uuid().describe("Post id from schedule_post or list_posts") },
     annotations: { readOnlyHint: true },
   }, async ({ id }) => {
@@ -87,8 +89,14 @@ export function createServer() {
           out[p] = { state: s.state };
           continue;
         }
-        const api = p === "instagram" ? instagram : p === "threads" ? threads : youtube;
-        out[p] = await api.metrics(s.media_id).catch((e: Error) => ({ error: e.message }));
+        const read =
+          p === "instagram" ? instagram.metrics
+          : p === "instagram_story" ? instagram.storyMetrics
+          : p === "facebook_reel" ? facebook.metrics
+          : p === "threads" ? threads.metrics
+          : p === "youtube" ? youtube.metrics
+          : null; // facebook_story: Facebook has no Page Story insights API
+        out[p] = read ? await read(s.media_id).catch((e: Error) => ({ error: e.message })) : { state: s.state, note: "no metrics API" };
       }
       return json({ id, publish_at: post.publish_at, metrics: out });
     } catch (e) {

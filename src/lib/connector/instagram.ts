@@ -23,6 +23,13 @@ export async function createReel(videoUrl: string, caption: string, coverUrl?: s
   return r.id;
 }
 
+/** Step 1 for a Story: same container flow as a Reel, but Stories take no caption or cover. Videos up to 60 s. */
+export async function createStory(videoUrl: string) {
+  const t = await token();
+  const r = await graph<{ id: string }>(base(t), `${userId()}/media`, t, { media_type: "STORIES", video_url: videoUrl }, "POST");
+  return r.id;
+}
+
 export async function containerStatus(containerId: string) {
   const t = await token();
   const r = await graph<{ status_code: ContainerStatus; status?: string }>(base(t), containerId, t, {
@@ -45,6 +52,15 @@ export async function metrics(mediaId: string) {
   const t = await token();
   const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(base(t), `${mediaId}/insights`, t, {
     metric: "views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time",
+  });
+  return Object.fromEntries(r.data.map((m) => [m.name, m.values[0]?.value ?? null]));
+}
+
+/** Story insights are only kept while the Story is live (24 hours). */
+export async function storyMetrics(mediaId: string) {
+  const t = await token();
+  const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(base(t), `${mediaId}/insights`, t, {
+    metric: "views,reach,replies,shares,total_interactions",
   });
   return Object.fromEntries(r.data.map((m) => [m.name, m.values[0]?.value ?? null]));
 }

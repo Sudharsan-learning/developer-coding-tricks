@@ -2,7 +2,9 @@
 Endpoint: `https://developer-coding-tricks.vercel.app/api/mcp` (header `Authorization: Bearer $MCP_TOKEN`). Code: `src/lib/connector/`.
 Tools: `upload_video`, `schedule_post`, `list_posts`, `get_metrics`, `cancel_post`. Keys: see `.env.example` (local `.env` + Vercel env vars).
 Local video → Blob URLs: `npm run connector:upload -- <post_dir>/video.mp4` (also uploads the `thumbnail.jpg` next to it and prints `video_url` + `cover_url`). Always pass `cover_url` to `schedule_post`: it becomes the Instagram Reel cover and the YouTube thumbnail (YouTube needs a phone-verified channel; if it refuses, the post still goes out with a note). YouTube sign-in (once): `npm run connector:youtube-auth`. Check every key (read-only): `npm run connector:check`; add `-- --live` to also test the deployed site's env vars.
-Flow: schedule_post → QStash calls `/api/connector/publish` at publish_at → Meta containers are re-checked every 30 s until live. Daily cron `/api/connector/refresh` renews the 60-day Threads token, and Instagram's when it's an older Instagram-login (`IGAA`) token.
+Targets (`platforms`): `instagram` (Reel), `instagram_story`, `facebook_reel`, `facebook_story`, `youtube`, `threads`. The Facebook ones need a Page token (SETUP.md step 5b); Stories take no caption and must be ≤60 s.
+
+Flow: schedule_post → QStash calls `/api/connector/publish` at publish_at → Meta containers are re-checked every 30 s until live. Facebook uploads are checked the same way and then finished. Daily cron `/api/connector/refresh` renews the 60-day Threads token, and Instagram's when it's an older Instagram-login (`IGAA`) token.
 Add to claude.ai (Settings → Connectors → Add custom connector): URL `https://developer-coding-tricks.vercel.app/api/mcp?key=<MCP_TOKEN>`, no OAuth fields. Keep that URL private; rotating MCP_TOKEN revokes it.
 Add to Claude Code: `claude mcp add --transport http dct https://developer-coding-tricks.vercel.app/api/mcp --header "Authorization: Bearer <MCP_TOKEN>"`
 Setup (every key, step by step): `SETUP.md`.

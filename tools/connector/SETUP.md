@@ -12,6 +12,7 @@ Start with `cp .env.example .env` (works in PowerShell and Git Bash). Put each v
 | `QSTASH_URL`, `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | Upstash QStash | 3 |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob | 4 |
 | `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID` | Meta app, Instagram | 5 |
+| `FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_ACCESS_TOKEN` | Meta app, Facebook Page | 5b |
 | `THREADS_ACCESS_TOKEN`, `THREADS_USER_ID` | Meta app, Threads | 6 |
 | `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` | Google Cloud | 7 |
 | `META_GRAPH_VERSION` | Leave empty (defaults to v27.0) | — |
@@ -65,6 +66,21 @@ New Meta apps get the **Instagram API with Unified login**. Meta's migration gui
 Keep the app in Development mode. Standard Access covers posting to your own account, so no App Review is needed. Limits: 100 API posts per 24 hours; Reels must be 3 s–15 min, at most 300 MB, MP4 with H.264 video and AAC audio, ideally 9:16.
 
 Apps created before the change may still show **API setup with Instagram login**. Its tokens start with `IGAA` and last 60 days. The connector accepts them too, and its daily cron renews them.
+
+Instagram Stories (`instagram_story`) use the same token and permissions as Reels; nothing else to set up. Story videos must be 60 s or shorter.
+
+## 5b. Meta app: Facebook Page (Reels and Stories)
+
+Only needed for `facebook_reel` and `facebook_story`. Unlike Instagram, these need a Facebook **Page**.
+
+1. Have a Facebook Page for the channel, in the same business portfolio as the Instagram account, with you as admin (full control, or at least "Create content"). In Meta Business Suite → **Settings → Accounts → Pages** you can create one or add an existing one; linking it to @developer_coding_tricks under **Instagram accounts** is recommended.
+2. In the `DCT Connector` app: **Use cases → Add use case → Manage everything on your Page** (Pages API, Facebook Login for Business). Add the permissions `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. Add `read_insights` too if you want Facebook Reel numbers in `get_metrics`.
+3. Get a Page token that never expires. Either:
+   - **System user (simplest if the Instagram token came from one):** Business Settings → **Users → System users** → your system user → **Assign assets** → the Page, with **Create content**. Then **Generate new token** for `DCT Connector` with the permissions above and no expiry. Call `https://graph.facebook.com/v27.0/me/accounts?access_token=THAT_TOKEN` and copy the Page's `access_token`.
+   - **Your own login:** in [Graph API Explorer](https://developers.facebook.com/tools/explorer/) pick the app, **Get User Access Token** with the permissions above, swap it for a long-lived one (`/oauth/access_token?grant_type=fb_exchange_token&client_id=APP_ID&client_secret=APP_SECRET&fb_exchange_token=SHORT_TOKEN`), then call `/me/accounts` with the long-lived token. A Page token taken from a long-lived user token never expires.
+4. Put the Page's `access_token` into `FACEBOOK_PAGE_ACCESS_TOKEN` and its `id` into `FACEBOOK_PAGE_ID`. `npm run connector:check` confirms it is a Page token, lists missing permissions and prints the expiry.
+
+Keep the app in Development mode: as an app admin posting to your own Page, no App Review is needed. Limits: 30 API Reels per Page per 24 hours; videos 3–90 s (Stories at most 60 s), 9:16, at least 540×960. Facebook downloads the video from its Blob URL, so the store must stay Public.
 
 ## 6. Meta app: Threads
 
