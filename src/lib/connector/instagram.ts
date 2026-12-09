@@ -47,10 +47,21 @@ export async function publish(containerId: string) {
   return { media_id: id, url: permalink };
 }
 
-/** Needs instagram_manage_insights (Unified Login) or instagram_business_manage_insights (Instagram Login). */
-export async function metrics(mediaId: string) {
+/**
+ * Insights need instagram_manage_insights. The Facebook Page token (Facebook Login, Page linked to this account) has it,
+ * so it is used when set; otherwise the Instagram token, which needs instagram_manage_insights or
+ * instagram_business_manage_insights itself.
+ */
+async function insightsAuth() {
+  const page = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
+  if (page) return { t: page, b: `https://graph.facebook.com/${GRAPH_VERSION}` };
   const t = await token();
-  const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(base(t), `${mediaId}/insights`, t, {
+  return { t, b: base(t) };
+}
+
+export async function metrics(mediaId: string) {
+  const { t, b } = await insightsAuth();
+  const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(b, `${mediaId}/insights`, t, {
     metric: "views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time",
   });
   return Object.fromEntries(r.data.map((m) => [m.name, m.values[0]?.value ?? null]));
@@ -58,8 +69,8 @@ export async function metrics(mediaId: string) {
 
 /** Story insights are only kept while the Story is live (24 hours). */
 export async function storyMetrics(mediaId: string) {
-  const t = await token();
-  const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(base(t), `${mediaId}/insights`, t, {
+  const { t, b } = await insightsAuth();
+  const r = await graph<{ data: { name: string; values: { value: number }[] }[] }>(b, `${mediaId}/insights`, t, {
     metric: "views,reach,replies,shares,total_interactions",
   });
   return Object.fromEntries(r.data.map((m) => [m.name, m.values[0]?.value ?? null]));
